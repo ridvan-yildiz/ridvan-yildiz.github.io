@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mühendislik Hesapları | Rıdvan Yıldız</title>
+  <meta name="description" content="Rulman ömrü, motor-redüktör, mil, pnömatik ve hidrolik silindir, vidalı mil, kayış-dişli, profil kesim optimizasyonu, pres geçme ve basma yayı için etkileşimli mühendislik hesapları." />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#0d1117" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Rıdvan Yıldız" />
+  <meta property="og:title" content="Mühendislik Hesapları | Rıdvan Yıldız" />
+  <meta property="og:description" content="Rulman ömrü, motor-redüktör, mil, pnömatik ve hidrolik silindir, vidalı mil, kayış-dişli, profil kesim, pres geçme ve yay hesapları." />
+  <meta property="og:url" content="https://ridvan-yildiz.github.io/hesaplar.html" />
+  <meta property="og:image" content="https://ridvan-yildiz.github.io/assets/og-gorsel.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="tr_TR" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="container nav">
+      <a href="index.html" class="logo">RIDVAN<span>.</span>YILDIZ</a>
+      <button class="menu-btn" aria-label="Menü">☰</button>
+      <ul class="nav-links">
+        <li><a href="index.html#projeler">Projeler</a></li>
+        <li><a href="hesaplar.html" class="active">Hesaplar</a></li>
+        <li><a href="tablolar.html">Tablolar</a></li>
+        <li><a href="kutuphane.html">Kütüphane</a></li>
+        <li><a href="index.html#hakkimda">Hakkımda</a></li>
+        <li><a href="index.html#iletisim">İletişim</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="p-hero ince">
+    <div class="container">
+      <h1>Mühendislik Hesapları</h1>
+      <p class="lead">Projelerimde kullandığım seçim ve boyutlandırma hesapları. Değerleri değiştirin, sonuçlar anında güncellenir.</p>
+      <div class="calc-tabs" role="tablist">
+        <button class="calc-tab active" data-tab="rulman">Rulman ömrü</button>
+        <button class="calc-tab" data-tab="vidali">Vidalı mil motor torku</button>
+        <button class="calc-tab" data-tab="kesim">Profil kesim optimizasyonu</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="container calc-wrap">
+
+    <!-- ============ RULMAN ============ -->
+    <section class="calc" id="tab-rulman">
+      <div class="calc-grid">
+        <form class="calc-form" onsubmit="return false">
+          <h2>Rulman ömrü ve seçimi</h2>
+          <p class="calc-note">ISO 281 temel nominal ömür hesabı. Katalog değerlerini (C, C₀) rulman üreticisinin kataloğundan alın.</p>
+          <div class="fields">
+            <label><span>Rulman tipi</span>
+              <select id="r-tip">
+                <option value="3">Bilyalı (p = 3)</option>
+                <option value="3.3333">Makaralı (p = 10/3)</option>
+              </select>
+            </label>
+            <label><span>Radyal yük F<sub>r</sub> [N]</span><input id="r-fr" type="number" value="1000" min="0" step="any" /></label>
+            <label><span>Eksenel yük F<sub>a</sub> [N]</span><input id="r-fa" type="number" value="250" min="0" step="any" /></label>
+            <label><span>Radyal faktör X</span><input id="r-x" type="number" value="0.56" min="0" step="any" /></label>
+            <label><span>Eksenel faktör Y</span><input id="r-y" type="number" value="1.6" min="0" step="any" /></label>
+            <label><span>Devir n [d/dk]</span><input id="r-n" type="number" value="1500" min="1" step="any" /></label>
+            <label><span>Dinamik yük sayısı C [N]</span><input id="r-c" type="number" value="13800" min="1" step="any" /></label>
+            <label><span>Statik yük sayısı C₀ [N]</span><input id="r-c0" type="number" value="6550" min="1" step="any" /></label>
+            <label><span>Güvenilirlik</span>
+              <select id="r-a1">
+                <option value="1">%90 (a₁ = 1)</option>
+                <option value="0.64">%95 (a₁ = 0,64)</option>
+                <option value="0.47">%97 (a₁ = 0,47)</option>
+                <option value="0.25">%99 (a₁ = 0,25)</option>
+              </select>
+            </label>
+            <label><span>Hedef ömür [saat]</span><input id="r-hedef" type="number" value="20000" min="1" step="any" /></label>
+          </div>
+          <p class="calc-note">Örnek değerler sabit bilyalı küçük bir rulman içindir. Sabit bilyalı rulmanda F<sub>a</sub>/F<sub>r</sub> ≤ e ise X = 1, Y = 0 alınır.</p>
+        </form>
+        <div class="calc-out" id="r-out"></div>
+      </div>
+      <details class="formula">
+        <summary>Kullanılan formüller</summary>
+        <p>Eşdeğer dinamik yük: P = X·F<sub>r</sub> + Y·F<sub>a</sub> &nbsp; (P ≥ F<sub>r</sub>)</p>
+        <p>Temel nominal ömür: L<sub>10</sub> = (C / P)<sup>p</sup> [milyon devir]</p>
+        <p>Saat cinsinden: L<sub>10h</sub> = L<sub>10</sub> · 10⁶ / (60 · n), güvenilirlik düzeltmesi: L<sub>nm</sub> = a₁ · L<sub>10h</sub></p>
+        <p>Hedef ömür için gereken C: C<sub>gerekli</sub> = P · (L<sub>h</sub> · 60 · n / (a₁ · 10⁶))<sup>1/p</sup></p>
+        <p>Statik güvenlik: s₀ = C₀ / P₀, &nbsp; P₀ = max(F<sub>r</sub>, 0,6·F<sub>r</sub> + 0,5·F<sub>a</sub>)</p>
+      </details>
+    </section>
+
+    <!-- ============ VIDALI MIL ============ -->
+    <section class="calc" id="tab-vidali" hidden>
+      <div class="calc-grid">
+        <form class="calc-form" onsubmit="return false">
+          <h2>Vidalı mil (ball screw) motor torku</h2>
+          <p class="calc-note">Yatay veya düşey eksende hareket eden bir yük için gereken motor torku ve devri, milin kritik devri ve burkulma kontrolü.</p>
+          <div class="fields">
+            <label><span>Eksen yönü</span><select id="v-yon"><option value="0">Yatay</option><option value="1">Düşey (yük yukarı)</option></select></label>
+            <label><span>Mil yataklaması</span><select id="v-yat"><option value="0">Sabit – serbest</option><option value="1">Destek – destek</option><option value="2" selected>Sabit – destek</option><option value="3">Sabit – sabit</option></select></label>
+            <label><span>Hareketli kütle m [kg]</span><input id="v-m" type="number" value="25" min="0" step="any" /></label>
+            <label><span>Sürtünme katsayısı μ</span><input id="v-mu" type="number" value="0.01" min="0" step="any" /></label>
+            <label><span>Dış kuvvet (kesme vb.) [N]</span><input id="v-fd" type="number" value="150" min="0" step="any" /></label>
+            <label><span>Hatve (lead) P<sub>h</sub> [mm]</span><input id="v-ph" type="number" value="10" min="0.1" step="any" /></label>
+            <label><span>Mil çapı d [mm]</span><input id="v-d" type="number" value="16" min="1" step="any" /></label>
+            <label><span>Yataklar arası serbest mil boyu L [mm]</span><input id="v-l" type="number" value="800" min="1" step="any" /></label>
+            <label><span>Verim η</span><input id="v-eta" type="number" value="0.9" min="0.1" max="1" step="any" /></label>
+            <label><span>Maks. hız v [mm/s]</span><input id="v-v" type="number" value="250" min="0" step="any" /></label>
+            <label><span>Hızlanma süresi t<sub>a</sub> [s]</span><input id="v-ta" type="number" value="0.15" min="0.001" step="any" /></label>
+            <label><span>Motor rotor ataleti [kg·cm²]</span><input id="v-jm" type="number" value="0.3" min="0" step="any" /></label>
+            <label><span>Güvenlik katsayısı</span><input id="v-sf" type="number" value="1.5" min="1" step="any" /></label>
+          </div>
+        </form>
+        <div class="calc-out" id="v-out"></div>
+      </div>
+      <details class="formula">
+        <summary>Kullanılan formüller</summary>
+        <p>Eksenel kuvvet: yatay F = μ·m·g + F<sub>dış</sub> · düşey F = m·g + F<sub>dış</sub></p>
+        <p>Yük torku: T<sub>yük</sub> = F · P<sub>h</sub> / (2π · η)</p>
+        <p>Mil ataleti: J<sub>mil</sub> = π · ρ · L · d⁴ / 32 &nbsp; (çelik, ρ = 7850 kg/m³)</p>
+        <p>Yükün motora yansıyan ataleti: J<sub>yük</sub> = m · (P<sub>h</sub> / 2π)²</p>
+        <p>Hızlanma torku: T<sub>ivme</sub> = (J<sub>motor</sub> + J<sub>mil</sub> + J<sub>yük</sub>) · ω / t<sub>a</sub>, &nbsp; ω = 2π · v / P<sub>h</sub></p>
+        <p>Gereken tepe tork: T = (T<sub>yük</sub> + T<sub>ivme</sub>) · SF, &nbsp; Motor devri: n = v / P<sub>h</sub> · 60</p>
+        <p>Kritik devir: n<sub>kr</sub> = 60·λ² / (2π·L²) · √(E·I / (ρ·A)) = 60·λ²·d<sub>r</sub> / (8π·L²) · √(E/ρ), &nbsp; d<sub>r</sub> ≈ 0,85·d, izin verilen 0,8·n<sub>kr</sub></p>
+        <p>Burkulma: F<sub>kr</sub> = π²·E·I / (K·L)², &nbsp; izin verilen 0,5·F<sub>kr</sub> &nbsp; (λ / K: sabit–serbest 1,875 / 2 · destek–destek π / 1 · sabit–destek 3,927 / 0,7 · sabit–sabit 4,730 / 0,5)</p>
+      </details>
+    </section>
+
+    <!-- ============ PROFIL KESIM ============ -->
+    <section class="calc" id="tab-kesim" hidden>
+      <div class="calc-grid">
+        <form class="calc-form" onsubmit="return false">
+          <h2>Profil kesim optimizasyonu</h2>
+          <p class="calc-note">Profil, boru veya lama gibi boy malzemelerden parçaları en az fire ile kesmek için kesim planı (First Fit Decreasing algoritması).</p>
+          <div class="fields">
+            <label><span>Stok boyu [mm]</span><input id="k-stok" type="number" value="6000" min="1" step="any" /></label>
+            <label><span>Testere payı [mm]</span><input id="k-kerf" type="number" value="3" min="0" step="any" /></label>
+            <label><span>Baş + son kesim payı (her boy) [mm]</span><input id="k-bas" type="number" value="20" min="0" step="any" /></label>
+          </div>
+          <label class="full"><span>Parçalar (her satıra: boy × adet)</span>
+            <textarea id="k-parca" rows="7">1250 x 8
+850 x 12
+620 x 10
+400 x 15</textarea>
+          </label>
+        </form>
+        <div class="calc-out" id="k-out"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© <span id="yil"></span> Rıdvan Yıldız · Mekanik Tasarım &amp; Ar-Ge Mühendisi</div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/hesaplar-ek.js"></script>
+  <script src="js/hesaplar.js"></script>
+</body>
+</html>

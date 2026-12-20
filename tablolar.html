@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mühendislik Tabloları | Rıdvan Yıldız</title>
+  <meta name="description" content="Aranabilir mühendislik referans tabloları: metrik cıvata ölçüleri ve sıkma torkları, rulman ölçüleri ve yük sayıları, DIN 6885 kama, DIN 471/472 segman, ISO tolerans ve geçmeler, ISO 2768, sac büküm, sigma profil ve malzeme özellikleri." />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#0d1117" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Rıdvan Yıldız" />
+  <meta property="og:title" content="Mühendislik Tabloları | Rıdvan Yıldız" />
+  <meta property="og:description" content="Cıvata, rulman, segman, kama, tolerans, sac büküm, sigma profil ve malzeme tabloları. Ölçüyü yazın, uygun parçayı bulsun." />
+  <meta property="og:url" content="https://ridvan-yildiz.github.io/tablolar.html" />
+  <meta property="og:image" content="https://ridvan-yildiz.github.io/assets/og-gorsel.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="tr_TR" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="container nav">
+      <a href="index.html" class="logo">RIDVAN<span>.</span>YILDIZ</a>
+      <button class="menu-btn" aria-label="Menü">☰</button>
+      <ul class="nav-links">
+        <li><a href="index.html#projeler">Projeler</a></li>
+        <li><a href="hesaplar.html">Hesaplar</a></li>
+        <li><a href="tablolar.html" class="active">Tablolar</a></li>
+        <li><a href="kutuphane.html">Kütüphane</a></li>
+        <li><a href="index.html#hakkimda">Hakkımda</a></li>
+        <li><a href="index.html#iletisim">İletişim</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="p-hero ince">
+    <div class="container">
+      <h1>Mühendislik Tabloları</h1>
+      <p class="lead">Tasarım yaparken sürekli baktığım standart ölçüler. Ölçüyü yazın, uygun parçayı bulsun.</p>
+      <div class="calc-tabs" id="tablo-tabs" role="tablist"></div>
+    </div>
+  </section>
+
+  <main class="container calc-wrap" id="tablo-alan"></main>
+
+  <footer>
+    <div class="container">© <span id="yil"></span> Rıdvan Yıldız · Mekanik Tasarım &amp; Ar-Ge Mühendisi</div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/tablolar.js"></script>
+  <script src="js/tablo-gorseller.js"></script>
+  <script src="js/tablolar-ui.js"></script>
+</body>
+</html>
