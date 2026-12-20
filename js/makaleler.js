@@ -595,10 +595,10 @@ const MAKALELER = [
     slug: "sac-metal-kurallari",
     baslik: "Sac Metal Tasarım Kuralları: Abkanttan Geçen Parça Çizmek",
     kategori: "Sac Metal",
-    ozet: "Sac parça ekranda her şekle girer ama abkantta girmez. Minimum flanş, delik ile büküm arası mesafe, büküm rahatlatma kesikleri, büküm sırası, açınımın doğruluğu ve kaynak yerine büküm kullanmak üzerine atölyeden öğrendiğim kurallar.",
+    ozet: "Sac parça ekranda her şekle girer ama abkantta girmez. Minimum flanş, delik ile büküm arası mesafe, çentik açma (büküm rahatlatma ve köşe çentikleri), büküm sırası, açınımın doğruluğu ve kaynak yerine büküm kullanmak üzerine atölyeden öğrendiğim kurallar.",
     tarih: "2026-12-19",
-    okuma: 9,
-    etiketler: ["Sac metal", "Abkant", "Lazer kesim", "Açınım", "K faktörü", "DFM"],
+    okuma: 11,
+    etiketler: ["Sac metal", "Abkant", "Lazer kesim", "Açınım", "K faktörü", "Çentik", "DFM"],
     icerik: `
 <p class="giris">Sac metal, makine tasarımında en ucuz ve en hızlı üretilen parça ailesidir: lazer kesim, abkant, gerekirse birkaç punta kaynak ve boya. Bu yüzden şaselerden muhafazalara, braketlerden elektrik panolarına kadar her yerdedir. Ama bu hız, ancak parça <em>abkantın diliyle</em> çizildiğinde gerçekleşir. Aksi halde lazerde kesilen her parça, bükümde ya ovalleşen delikle, ya çatlayan köşeyle ya da bükülemeyen flanşla geri döner.</p>
 
@@ -614,8 +614,20 @@ const MAKALELER = [
   <li><b>İç büküm yarıçapı:</b> Kalıbın verdiği yarıçapı (≈ V/6) kullanın. Modelde 0 veya keyfi yarıçap kullanmak açınımı bozar.</li>
 </ul>
 
-<h2 id="rahatlatma">3. Büküm rahatlatma (relief) kesikleri</h2>
-<p>Bir büküm parçanın kenarına kadar gitmiyorsa ya da iki büküm köşede buluşuyorsa, malzemenin yırtılmaması için rahatlatma kesiği gerekir. Genişliği en az sac kalınlığı, derinliği büküm yarıçapı + kalınlık kadar olmalıdır. SolidWorks bunu otomatik ekler ama ölçüsünü atölyenin lazer ve abkant alışkanlığına göre ayarlamak gerekir. Köşe kapanmalarında da (kutu köşeleri) kaynak yapılacaksa köşe boşluğunu 0,5–1 mm bırakmak kaynakçının işini kolaylaştırır.</p>
+<h2 id="rahatlatma">3. Çentik açma: büküm rahatlatma ve köşe çentikleri</h2>
+<p>Bükümde malzeme dış yüzeyde uzar, iç yüzeyde sıkışır. Büküm çizgisi parçanın kenarına kadar uzanıyorsa sorun yoktur. Ama büküm parçanın ortasında bitiyorsa ya da iki flanş bir köşede buluşuyorsa, bükülen bölge ile bükülmeyen bölge birbirinden ayrılamaz. Malzeme o noktada zorla çekilir ve sonuç hep aynıdır: <b>yırtılma</b>. Sahada bunu büküm ucunda küçük bir çatlak, köşede şişip kabaran malzeme, flanşın tam açıya gelmemesi ya da boyadan sonra kendini gösteren bir çatlak olarak görürsünüz.</p>
+<figure data-fig="sac-centik" data-cap="Çentiksiz büküm ucu yırtılır; doğru ölçülerde açılan rahatlatma ve köşe çentiği malzemenin serbestçe bükülmesini sağlar."></figure>
+<h3>Büküm rahatlatma çentiği (bend relief)</h3>
+<p>Büküm çizgisinin bittiği yere, bükülecek flanşı bükülmeyen kısımdan ayıran küçük bir kesik açılır. Ölçüleri için kullandığım kurallar şunlar:</p>
+<ul class="ornek">
+  <li><b>Genişlik:</b> En az sac kalınlığı (t). Pratikte t ile 1,5·t arası. Lazerin rahat kesebilmesi için 1 mm'nin altına inmeyin.</li>
+  <li><b>Derinlik:</b> Büküm bölgesini tamamen geçmeli, yani en az r + t. Kısa kalan çentik yırtılmayı çentiğin dibine taşır, sorunu çözmez.</li>
+  <li><b>Uç şekli:</b> Mümkünse yuvarlak uçlu (oblong) çentik kullanın. Keskin köşeli çentikte gerilme köşede toplanır ve çatlak oradan başlar.</li>
+  <li><b>Malzeme:</b> Paslanmazda ve özellikle sert alüminyumda (6082-T6 gibi) çentik daha da önemlidir; bu malzemeler DKP kadar affetmez.</li>
+</ul>
+<h3>Köşe çentiği (corner relief)</h3>
+<p>Kutu ya da tava formunda iki flanş aynı köşede bükülür. Köşede boşluk bırakılmazsa iki flanşın malzemesi aynı yere sığmaya çalışır: flanşlar birbirine çarpar, köşe şişer ve büküm açıları tutmaz. Bunu önlemek için açınımda köşeye çentik açılır. Yuvarlak köşe çentiğinde çapı en az 2·(r + t) alırım; kare çentikte ise kenar ölçüsünü büküm bölgesini geçecek şekilde veririm. Köşe sonradan kaynakla kapatılacaksa flanşlar arasında 0,5–1 mm kaynak boşluğu bırakmak kaynakçının işini çok kolaylaştırır.</p>
+<p>SolidWorks rahatlatma ve köşe çentiklerini otomatik ekler, ama varsayılan değerleri kör kullanmayın. Atölyenin lazerine, abkantına ve malzemeye göre ayarlayıp sac metal şablonuna kaydedin; her parçada aynı doğru ölçü kendiliğinden gelsin.</p>
 
 <h2 id="sira">4. Büküm sırasını tasarlarken düşünün</h2>
 <p>Abkantta her büküm sonrasında parça yeniden çevrilir ve bir sonraki büküm için kalıba yerleştirilir. U profillerde iç genişlik flanş boyuna göre çok darsa, ikinci büküm sırasında birinci flanş üst bıçağa çarpar. Kural olarak U parçada <b>iç genişlik, flanş boyundan büyük olmalı</b>; değilse kaz boynu bıçak gerekir ya da parça iki parçaya bölünür. Kapalı kutu formlarında son bükümün yapılabilmesi için bir kenar açık bırakılır veya kaynakla kapatılır.</p>
@@ -636,7 +648,7 @@ const MAKALELER = [
   <li>Kalınlık ve malzeme standart mı? Büküm tablosu (K faktörü) doğru mu?</li>
   <li>Tüm flanşlar minimum flanş boyundan uzun mu?</li>
   <li>Delikler büküm çizgisinden en az 2·t + r uzakta mı?</li>
-  <li>Rahatlatma kesikleri ve köşe boşlukları var mı?</li>
+  <li>Bükümün bittiği her uçta rahatlatma çentiği, her bükümlü köşede köşe çentiği var mı? Ölçüleri (genişlik ≥ t, derinlik ≥ r + t) doğru mu?</li>
   <li>Büküm sırası mümkün mü? U parçada iç genişlik yeterli mi?</li>
   <li>Açınım resmine büküm yönü, açı ve büküm çizgileri işlendi mi?</li>
 </ul>

@@ -331,6 +331,37 @@ const MAKALE_GORSELLERI = (() => {
       ${t(120, 250, "flanş ≥ 0,7·V + t", { c: A, s: 12, w: 700, m: 1 })}
       <g transform="translate(475,40)"><path d="M0,90 h90 M0,90 v-70" stroke="${GRI}" stroke-width="6" fill="none" stroke-linejoin="round"/>${t(45, 108, "büküm sonrası", { s: 10 })}</g>`),
 
+    "sac-centik": (p) =>
+      svg(p, "0 0 600 250", `
+      ${/* 1) çentiksiz */ ""}
+      <g transform="translate(20,30)">
+        <path d="M0,0 h160 v150 h-160 z" fill="#24303f" stroke="${GRI}" stroke-width="1.5"/>
+        <line x1="0" y1="50" x2="90" y2="50" stroke="${MAVI}" stroke-width="1.2" stroke-dasharray="7 4"/>
+        <line x1="90" y1="0" x2="90" y2="50" stroke="${GRI}" stroke-width="1.5"/>
+        <path d="M90,50 l6,6 l-5,4 l7,7 l-4,5" fill="none" stroke="${KIR}" stroke-width="2"/>
+        ${t(80, 178, "Çentiksiz", { c: "#e6edf3", w: 600, s: 12.5 })}
+        ${rozet(80, 200, false, "büküm ucu yırtılır")}
+      </g>
+      ${/* 2) rahatlatma çentiği */ ""}
+      <g transform="translate(220,30)">
+        <path d="M0,0 h80 v62 a5,5 0 0 0 10,0 v-62 h70 v150 h-160 z" fill="#24303f" stroke="${GRI}" stroke-width="1.5"/>
+        <line x1="0" y1="50" x2="80" y2="50" stroke="${MAVI}" stroke-width="1.2" stroke-dasharray="7 4"/>
+        ${olcu(p, 80, -10, 90, -10)}${t(116, -12, "≥ t", { c: A, s: 11.5, w: 700, m: 1 })}
+        ${olcu(p, 102, 0, 102, 67)}${t(108, 36, "≥ r + t", { a: "start", c: A, s: 11.5, w: 700, m: 1 })}
+        ${t(80, 178, "Rahatlatma çentiği", { c: "#e6edf3", w: 600, s: 12.5 })}
+        ${rozet(80, 200, true, "serbest bükülür")}
+      </g>
+      ${/* 3) köşe çentiği */ ""}
+      <g transform="translate(420,30)">
+        <path d="M40,0 H160 V150 H0 V40 H24 A16,16 0 1 0 40,24 Z" fill="#24303f" stroke="${GRI}" stroke-width="1.5"/>
+        <line x1="0" y1="40" x2="160" y2="40" stroke="${MAVI}" stroke-width="1.2" stroke-dasharray="7 4"/>
+        <line x1="40" y1="0" x2="40" y2="150" stroke="${MAVI}" stroke-width="1.2" stroke-dasharray="7 4"/>
+        ${t(100, 20, "üst flanş", { s: 10.5 })}${t(20, 100, "yan flanş", { s: 10.5 })}
+        ${t(66, 64, "Ø ≥ 2(r + t)", { a: "start", c: A, s: 11, w: 700, m: 1 })}
+        ${t(80, 178, "Köşe çentiği", { c: "#e6edf3", w: 600, s: 12.5 })}
+        ${rozet(80, 200, true, "flanşlar çakışmaz")}
+      </g>`),
+
     // ---------- Tasarım otomasyonu ----------
     "otomasyon-akis": () => `<div class="mk-adim">${[
       ["1", "Girdiler", "Boy, genişlik, kapasite, opsiyonlar: satış formu veya müşteri talebi."],

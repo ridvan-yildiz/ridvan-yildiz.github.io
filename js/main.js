@@ -50,7 +50,7 @@ function tagsHtml(list) {
 
 // Görseli veya videosu olan proje yayında; olmayan "Hazırlanıyor" olarak görünür
 const hazir = (p) => !!(p.kapak || p.galeri.length || p.video || (p.videolar && p.videolar.length));
-const HAZIR = PROJELER.filter(hazir);
+const HAZIR = typeof PROJELER !== "undefined" ? PROJELER.filter(hazir) : [];
 
 // ---------- Ana sayfa: proje kartları ----------
 function renderGrid() {
