@@ -63,7 +63,7 @@ const PROJELER = [
     ozet: "Silikon uygulama, pantograf ve lazer gibi farklı işlere uyarlanabilen, 4 servo motorla çalışan 3 eksenli gantry (köprü) tipi kartezyen sistem.",
     etiketler: ["Kartezyen sistem", "Servo tahrik", "Lineer hareket", "SolidWorks"],
     durum: "Konsept tasarım",
-    kapak: "",
+    kapak: "assets/projeler/kartezyen-tezgah/kapak.jpg",
     amac: "Farklı işlerde kullanılabilecek ortak bir kartezyen altyapı oluşturmak. Temel yapı aynı kalır; Z eksenine bağlanan uç ekipman ve Y eksenindeki servo sayısı işe göre seçilir. Benzer kartezyen sistemleri geçmişte de çok sayıda yaptık; bu tasarım aynı alandaki yeni çalışmalarımdan biri.",
     ozellikler: [
       ["Yapı", "Hareketli köprü (gantry)"],
@@ -84,6 +84,9 @@ const PROJELER = [
     fea: false, // analiz yapılırsa metni buraya yaz
     galeri: [],
     video: "",
+    videolar: [
+      { src: "assets/projeler/kartezyen-tezgah/animasyon.mp4", kapak: "assets/projeler/kartezyen-tezgah/animasyon-poster.jpg", baslik: "Ana sistem: X, Y ve Z eksenlerinin hareketi", genis: true },
+    ],
     feaGorseller: [],
   },
   {
