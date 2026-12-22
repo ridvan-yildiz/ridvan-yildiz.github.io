@@ -63,7 +63,7 @@ const PROJELER = [
     etiketler: ["Kartezyen sistem", "Servo tahrik", "Lineer hareket", "SolidWorks"],
     durum: "Konsept tasarım",
     kapak: "",
-    amac: "Farklı işlerde kullanılabilecek ortak bir kartezyen altyapı oluşturmak. Eksenler, tabla ve tahrik aynı kalır; Z eksenine bağlanan uç ekipman işe göre seçilir. Benzer kartezyen sistemleri geçmişte de çok sayıda yaptık; bu tasarım aynı alandaki yeni çalışmalarımdan biri.",
+    amac: "Farklı işlerde kullanılabilecek ortak bir kartezyen altyapı oluşturmak. Temel yapı aynı kalır; Z eksenine bağlanan uç ekipman ve Y eksenindeki servo sayısı işe göre seçilir. Benzer kartezyen sistemleri geçmişte de çok sayıda yaptık; bu tasarım aynı alandaki yeni çalışmalarımdan biri.",
     ozellikler: [
       ["Yapı", "Hareketli köprü (gantry)"],
       ["Eksen", "3 (X, Y, Z)"],
@@ -73,7 +73,10 @@ const PROJELER = [
       ["Uygulamalar", "Silikon uygulama, pantograf, lazer"],
     ],
     muhendislik: [
-      { baslik: "3 eksende 4 servo", metin: "Köprüyü taşıyan uzun eksen, tablanın iki yanındaki birer servo motorla tahrik edilir; diğer iki motor köprü üzerindeki enine ekseni ve Z eksenini sürer. Köprü tek taraftan itilseydi karşı taraf geride kalıp çaprazlamaya zorlanabilirdi. İki motorun senkron çalışması köprünün eksene dik kalmasını sağlar." },
+      { baslik: "Sistem nasıl çalışır?", metin: "1) Y ekseni: Köprü, tablanın iki yanındaki lineer raylar üzerinde ileri geri hareket eder. 2) X ekseni: Kızak, köprü üzerindeki iki ray boyunca sağa sola gider. 3) Z ekseni: Kafa plakası, kızak üzerinde aşağı yukarı hareket eder. 4) Üç eksen birlikte çalıştığında kafa, çalışma alanı içindeki her noktaya programlanan yolu izleyerek ulaşır. Uç ekipman kafa plakasına bağlanır." },
+      { baslik: "Vidalı mil ve lineer ray", metin: "Her eksende servo motor, kaplin üzerinden vidalı mili döndürür; mil üzerindeki somun bu dönüşü doğrusal harekete çevirir. Yükü ve momentleri vidalı mil değil, lineer raylar ve arabalar taşır. Böylece mil yalnızca eksenel itme kuvvetiyle çalışır." },
+      { baslik: "3 eksende 4 servo", metin: "Lazer gibi uygulamalar Y ekseninde yüksek hassasiyet ister. Bu yüzden köprüyü taşıyan Y ekseninde, iki yanda birer tane olmak üzere 2 servo kullandım; X ve Z eksenlerinde birer servo var. Köprü iki taraftan senkron sürüldüğünde bir tarafın geride kalması ve köprünün çaprazlaması önlenir." },
+      { baslik: "Tek servolu seçenek", metin: "Yüksek hassasiyet gerektirmeyen işlerde Y ekseni tek servoyla da tasarlanabilir. Böylece sistem 3 servoya iner; tahrik sayısı işin istediği hassasiyete göre belirlenir." },
       { baslik: "Uygulama alanları", metin: "Plastik parçalara silikon uygulama, pantograf ve lazer. Üçünde de ihtiyaç aynıdır: ucun, programlanan yolu kontrollü hızla izlemesi. Bu yüzden aynı kartezyen yapı, uç ekipman ve işe uygun donanım değiştirilerek kullanılabilir." },
       { baslik: "Delik ızgaralı tabla", metin: "Tabladaki düzenli delikler, farklı fikstürlerin farklı konumlara bağlanmasına izin verir. Yeni bir parça için tezgahı değil, yalnızca fikstürü değiştirmek yeterlidir." },
     ],
