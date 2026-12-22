@@ -152,7 +152,7 @@ function renderDetail() {
         ${p.uygulamalar && p.uygulamalar.length ? `<div class="p-section reveal">
           <h2><span class="n">${no()}</span> Uygulamalar</h2>
           <div class="video-liste">${p.uygulamalar
-            .map((u, k) => `<figure${p.uygulamalar.length % 2 && k === 0 ? ' class="genis"' : ""}>${tekVideo(u.src, u.kapak)}<figcaption><strong>${esc(u.baslik)}</strong><br>${esc(u.metin)}</figcaption></figure>`)
+            .map((u) => `<figure class="genis">${tekVideo(u.src, u.kapak)}<figcaption><strong>${esc(u.baslik)}</strong><br>${esc(u.metin)}</figcaption></figure>`)
             .join("")}</div>
         </div>` : ""}
 
