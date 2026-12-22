@@ -91,6 +91,7 @@ const PROJELER = [
     uygulamalar: [
       { baslik: "CNC işleme", metin: "Z eksenine spindle ve kesici takım bağlanır. İki ucundan sabitlenen blokta önce dairesel, ardından iç içe iki çerçeve kanalı işlenir. Kesme kuvvetleri kafayı yana ittiği için burada köprünün ve lineer rayların rijitliği öne çıkar.", src: "assets/projeler/kartezyen-tezgah/uygulama-cnc.mp4", kapak: "assets/projeler/kartezyen-tezgah/uygulama-cnc-poster.jpg" },
       { baslik: "Lazer kesim", metin: "Z eksenine lazer kafası bağlanır. Kafa önce iki dairesel deliği, ardından sacın dış konturunu keser. Kesim çizgisinin kalitesi eksenlerin yolu ne kadar hassas izlediğine bağlıdır; Y eksenindeki iki servo bu tür işler içindir.", src: "assets/projeler/kartezyen-tezgah/uygulama-lazer.mp4", kapak: "assets/projeler/kartezyen-tezgah/uygulama-lazer-poster.jpg" },
+      { baslik: "Silikon uygulama", metin: "Z eksenine silikon kartuşu ve dozaj ucu bağlanır. Uç, önce çerçevenin çevresine kesintisiz bir hat, ardından ortadaki göbeğe bir halka çeker. Silikon hattının her yerde aynı kalınlıkta olması için ucun hızı ve parçaya olan yüksekliği yol boyunca sabit tutulur.", src: "assets/projeler/kartezyen-tezgah/uygulama-silikon.mp4", kapak: "assets/projeler/kartezyen-tezgah/uygulama-silikon-poster.jpg" },
     ],
     feaGorseller: [],
   },
