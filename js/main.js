@@ -26,7 +26,7 @@ const CIZIM = (() => {
       <rect x="70" y="88" width="26" height="24" ${Y} ${L}/><rect x="128" y="84" width="30" height="28" ${K} ${L}/><rect x="196" y="90" width="22" height="22" ${Y} ${L}/>
       <path d="M143,40 h0" ${L}/><rect x="122" y="30" width="42" height="18" rx="3" ${F} ${L}/><path d="M143,48 v20 M133,68 h20" ${L}/>
       <path d="M150,60 l0,0" ${L}/><circle cx="214" cy="60" r="6" fill="none" stroke="#86c1ea" stroke-width="2"/><path d="M214,66 l-6,22 M214,66 l6,22" stroke="#86c1ea" stroke-width="1.5" stroke-dasharray="3 3"/>`),
-    "cnc-sase": svg(`${zemin}
+    "kartezyen-tezgah": svg(`${zemin}
       <path d="M40,170 h240 v8 h-240 z" ${F} ${L}/><path d="M60,170 v-110 M260,170 v-110" ${L}/>
       <rect x="52" y="46" width="216" height="18" rx="3" ${F} ${L}/>
       <rect x="146" y="64" width="30" height="40" rx="3" ${Y} ${L}/><path d="M161,104 v24" stroke="#ff4d40" stroke-width="4" stroke-linecap="round"/>
