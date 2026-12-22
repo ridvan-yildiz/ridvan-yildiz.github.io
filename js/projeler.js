@@ -71,14 +71,14 @@ const PROJELER = [
       ["Tahrik", "4 servo motor, vidalı mil"],
       ["Kılavuz", "Lineer ray ve araba"],
       ["Tabla", "Delik ızgaralı bağlama tablası"],
-      ["Uygulamalar", "Silikon uygulama, pantograf, lazer"],
+      ["Uygulamalar", "Silikon uygulama, CNC işleme, pantograf, lazer"],
     ],
     muhendislik: [
       { baslik: "Sistem nasıl çalışır?", metin: "1) Y ekseni: Köprü, tablanın iki yanındaki lineer raylar üzerinde ileri geri hareket eder. 2) X ekseni: Kızak, köprü üzerindeki iki ray boyunca sağa sola gider. 3) Z ekseni: Kafa plakası, kızak üzerinde aşağı yukarı hareket eder. 4) Üç eksen birlikte çalıştığında kafa, çalışma alanı içindeki her noktaya programlanan yolu izleyerek ulaşır. Uç ekipman kafa plakasına bağlanır." },
       { baslik: "Vidalı mil ve lineer ray", metin: "Her eksende servo motor, kaplin üzerinden vidalı mili döndürür; mil üzerindeki somun bu dönüşü doğrusal harekete çevirir. Yükü ve momentleri vidalı mil değil, lineer raylar ve arabalar taşır. Böylece mil yalnızca eksenel itme kuvvetiyle çalışır." },
       { baslik: "3 eksende 4 servo", metin: "Lazer gibi uygulamalar Y ekseninde yüksek hassasiyet ister. Bu yüzden köprüyü taşıyan Y ekseninde, iki yanda birer tane olmak üzere 2 servo kullandım; X ve Z eksenlerinde birer servo var. Köprü iki taraftan senkron sürüldüğünde bir tarafın geride kalması ve köprünün çaprazlaması önlenir." },
       { baslik: "Tek servolu seçenek", metin: "Yüksek hassasiyet gerektirmeyen işlerde Y ekseni tek servoyla da tasarlanabilir. Böylece sistem 3 servoya iner; tahrik sayısı işin istediği hassasiyete göre belirlenir." },
-      { baslik: "Uygulama alanları", metin: "Plastik parçalara silikon uygulama, pantograf ve lazer. Üçünde de ihtiyaç aynıdır: ucun, programlanan yolu kontrollü hızla izlemesi. Bu yüzden aynı kartezyen yapı, uç ekipman ve işe uygun donanım değiştirilerek kullanılabilir." },
+      { baslik: "Uygulama alanları", metin: "Plastik parçalara silikon uygulama, CNC işleme, pantograf ve lazer. Hepsinde ihtiyaç aynıdır: ucun, programlanan yolu kontrollü hızla izlemesi. Bu yüzden aynı kartezyen yapı, uç ekipman ve işe uygun donanım değiştirilerek kullanılabilir." },
       { baslik: "Delik ızgaralı tabla", metin: "Tabladaki düzenli delikler, farklı fikstürlerin farklı konumlara bağlanmasına izin verir. Yeni bir parça için tezgahı değil, yalnızca fikstürü değiştirmek yeterlidir." },
     ],
     fea: false, // analiz yapılırsa metni buraya yaz
@@ -89,6 +89,7 @@ const PROJELER = [
     ],
     // Aynı tezgahın farklı uç ekipmanlarla kullanımı; yeni video geldikçe satır ekle
     uygulamalar: [
+      { baslik: "CNC işleme", metin: "Z eksenine spindle ve kesici takım bağlanır. İki ucundan sabitlenen blokta önce dairesel, ardından iç içe iki çerçeve kanalı işlenir. Kesme kuvvetleri kafayı yana ittiği için burada köprünün ve lineer rayların rijitliği öne çıkar.", src: "assets/projeler/kartezyen-tezgah/uygulama-cnc.mp4", kapak: "assets/projeler/kartezyen-tezgah/uygulama-cnc-poster.jpg" },
       { baslik: "Lazer kesim", metin: "Z eksenine lazer kafası bağlanır. Kafa önce iki dairesel deliği, ardından sacın dış konturunu keser. Kesim çizgisinin kalitesi eksenlerin yolu ne kadar hassas izlediğine bağlıdır; Y eksenindeki iki servo bu tür işler içindir.", src: "assets/projeler/kartezyen-tezgah/uygulama-lazer.mp4", kapak: "assets/projeler/kartezyen-tezgah/uygulama-lazer-poster.jpg" },
     ],
     feaGorseller: [],
