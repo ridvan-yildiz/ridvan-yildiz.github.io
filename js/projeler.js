@@ -58,6 +58,7 @@ const PROJELER = [
   },
   {
     slug: "kartezyen-tezgah",
+    yayinda: true, // görsel olmadan da sayfası açık; boş görsel bölümleri gizlenir
     baslik: "4 Servolu Kartezyen Tezgah",
     ozet: "Silikon uygulama, pantograf ve lazer gibi farklı işlere uyarlanabilen, 4 servo motorla çalışan 3 eksenli gantry (köprü) tipi kartezyen sistem.",
     etiketler: ["Kartezyen sistem", "Servo tahrik", "Lineer hareket", "SolidWorks"],
