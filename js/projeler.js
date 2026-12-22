@@ -82,10 +82,14 @@ const PROJELER = [
       { baslik: "Delik ızgaralı tabla", metin: "Tabladaki düzenli delikler, farklı fikstürlerin farklı konumlara bağlanmasına izin verir. Yeni bir parça için tezgahı değil, yalnızca fikstürü değiştirmek yeterlidir." },
     ],
     fea: false, // analiz yapılırsa metni buraya yaz
-    galeri: [],
+    galeri: ["assets/projeler/kartezyen-tezgah/render-1.jpg", "assets/projeler/kartezyen-tezgah/render-2.jpg", "assets/projeler/kartezyen-tezgah/render-3.jpg"],
     video: "",
     videolar: [
       { src: "assets/projeler/kartezyen-tezgah/animasyon.mp4", kapak: "assets/projeler/kartezyen-tezgah/animasyon-poster.jpg", baslik: "Ana sistem: X, Y ve Z eksenlerinin hareketi", genis: true },
+    ],
+    // Aynı tezgahın farklı uç ekipmanlarla kullanımı; yeni video geldikçe satır ekle
+    uygulamalar: [
+      { baslik: "Lazer kesim", metin: "Z eksenine lazer kafası bağlanır. Kafa önce iki dairesel deliği, ardından sacın dış konturunu keser. Kesim çizgisinin kalitesi eksenlerin yolu ne kadar hassas izlediğine bağlıdır; Y eksenindeki iki servo bu tür işler içindir.", src: "assets/projeler/kartezyen-tezgah/uygulama-lazer.mp4", kapak: "assets/projeler/kartezyen-tezgah/uygulama-lazer-poster.jpg" },
     ],
     feaGorseller: [],
   },
