@@ -82,20 +82,7 @@ const PROJELER = [
       { baslik: "Delik ızgaralı tabla", metin: "Tabladaki düzenli delikler, farklı fikstürlerin farklı konumlara bağlanmasına izin verir. Yeni bir parça için tezgahı değil, yalnızca fikstürü değiştirmek yeterlidir." },
     ],
     fea: false, // analiz yapılırsa metni buraya yaz
-    galeri: [
-      "assets/projeler/kartezyen-tezgah/genel-gorunum-v2.jpg",
-      "assets/projeler/kartezyen-tezgah/ustten-capraz-v2.jpg",
-      "assets/projeler/kartezyen-tezgah/on-cephe-v2.jpg",
-      "assets/projeler/kartezyen-tezgah/kafa-yakin-v2.jpg",
-      "assets/projeler/kartezyen-tezgah/ray-vida-detay-v2.jpg",
-      "assets/projeler/kartezyen-tezgah/arkadan-v2.jpg",
-      "assets/projeler/kartezyen-tezgah/cnc-kafa-v2.jpg",
-      "assets/projeler/kartezyen-tezgah/lazer-kafa.jpg",
-      "assets/projeler/kartezyen-tezgah/silikon-kafa.jpg",
-      "assets/projeler/kartezyen-tezgah/cnc-parca.jpg",
-      "assets/projeler/kartezyen-tezgah/lazer-parca.jpg",
-      "assets/projeler/kartezyen-tezgah/silikon-parca.jpg",
-    ],
+    galeri: ["assets/projeler/kartezyen-tezgah/genel-gorunum-v2.jpg", "assets/projeler/kartezyen-tezgah/kafa-yakin-v2.jpg", "assets/projeler/kartezyen-tezgah/ray-vida-detay-v2.jpg"],
     video: "",
     videolar: [
       { src: "assets/projeler/kartezyen-tezgah/animasyon.mp4", kapak: "assets/projeler/kartezyen-tezgah/animasyon-poster.jpg", baslik: "Ana sistem: X, Y ve Z eksenlerinin hareketi", genis: true },
