@@ -48,8 +48,8 @@ function tagsHtml(list) {
   return `<div class="tags">${list.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>`;
 }
 
-// Görseli veya videosu olan proje yayında; olmayan "Hazırlanıyor" olarak görünür
-const hazir = (p) => !!(p.kapak || p.galeri.length || p.video || (p.videolar && p.videolar.length));
+// Görseli veya videosu olan (ya da yayinda: true) proje yayında; olmayan "Hazırlanıyor" olarak görünür
+const hazir = (p) => !!(p.yayinda || p.kapak || p.galeri.length || p.video || (p.videolar && p.videolar.length));
 const HAZIR = typeof PROJELER !== "undefined" ? PROJELER.filter(hazir) : [];
 
 // ---------- Ana sayfa: proje kartları ----------
@@ -117,6 +117,11 @@ function renderDetail() {
     ? p.feaGorseller.map((src) => `<img src="${esc(src)}" alt="FEA" loading="lazy" />`).join("")
     : [placeholder("σ", "gerilme haritası"), placeholder("δ", "sehim haritası")].join("");
 
+  const galeriVar = p.galeri.length > 0 || !p.yayinda;
+  const videoVar = !!(p.video || (p.videolar && p.videolar.length)) || !p.yayinda;
+  let bolum = 0;
+  const no = () => num(bolum++);
+
   root.innerHTML = `
     <section class="p-hero">
       <div class="container">
@@ -130,29 +135,29 @@ function renderDetail() {
     <div class="container p-layout">
       <div>
         <div class="p-section reveal">
-          <h2><span class="n">01</span> Amaç</h2>
+          <h2><span class="n">${no()}</span> Amaç</h2>
           <p>${esc(p.amac)}</p>
         </div>
 
-        <div class="p-section reveal">
-          <h2><span class="n">02</span> Tasarım ve Render</h2>
+        ${galeriVar ? `<div class="p-section reveal">
+          <h2><span class="n">${no()}</span> Tasarım ve Render</h2>
           <div class="gallery">${galeri}</div>
-        </div>
+        </div>` : ""}
 
-        <div class="p-section reveal">
-          <h2><span class="n">03</span> Animasyon</h2>
+        ${videoVar ? `<div class="p-section reveal">
+          <h2><span class="n">${no()}</span> Animasyon</h2>
           ${video}
-        </div>
+        </div>` : ""}
 
         <div class="p-section reveal">
-          <h2><span class="n">04</span> Mühendislik Kararları</h2>
+          <h2><span class="n">${no()}</span> Mühendislik Kararları</h2>
           <div class="decisions">
             ${p.muhendislik.map((m) => `<div class="decision"><h3>${esc(m.baslik)}</h3><p>${esc(m.metin)}</p></div>`).join("")}
           </div>
         </div>
 
         ${p.fea === false ? "" : `<div class="p-section reveal">
-          <h2><span class="n">05</span> Sonlu Elemanlar Analizi (FEA)</h2>
+          <h2><span class="n">${no()}</span> Sonlu Elemanlar Analizi (FEA)</h2>
           <p style="margin-bottom:18px">${esc(p.fea)}</p>
           <div class="gallery">${feaImgs}</div>
         </div>`}
