@@ -89,7 +89,7 @@ const PROJELER = [
       "assets/projeler/kartezyen-tezgah/kafa-yakin.jpg",
       "assets/projeler/kartezyen-tezgah/ray-vida-detay.jpg",
       "assets/projeler/kartezyen-tezgah/arkadan.jpg",
-      "assets/projeler/kartezyen-tezgah/cnc-kafa.jpg",
+      "assets/projeler/kartezyen-tezgah/cnc-kafa-v2.jpg",
       "assets/projeler/kartezyen-tezgah/lazer-kafa.jpg",
       "assets/projeler/kartezyen-tezgah/silikon-kafa.jpg",
     ],
@@ -99,9 +99,9 @@ const PROJELER = [
     ],
     // Aynı tezgahın farklı uç ekipmanlarla kullanımı; yeni video geldikçe satır ekle
     uygulamalar: [
-      { baslik: "CNC işleme", metin: "Z eksenine spindle ve kesici takım bağlanır. İki ucundan sabitlenen blokta önce dairesel, ardından iç içe iki çerçeve kanalı işlenir. Kesme kuvvetleri kafayı yana ittiği için burada köprünün ve lineer rayların rijitliği öne çıkar.", src: "assets/projeler/kartezyen-tezgah/uygulama-cnc.mp4", kapak: "assets/projeler/kartezyen-tezgah/cnc-kafa.jpg" },
-      { baslik: "Lazer kesim", metin: "Z eksenine lazer kafası bağlanır. Kafa önce iki dairesel deliği, ardından sacın dış konturunu keser. Kesim çizgisinin kalitesi eksenlerin yolu ne kadar hassas izlediğine bağlıdır; Y eksenindeki iki servo bu tür işler içindir.", src: "assets/projeler/kartezyen-tezgah/uygulama-lazer.mp4", kapak: "assets/projeler/kartezyen-tezgah/lazer-kafa.jpg" },
-      { baslik: "Silikon uygulama", metin: "Z eksenine silikon kartuşu ve dozaj ucu bağlanır. Uç, önce çerçevenin çevresine kesintisiz bir hat, ardından ortadaki göbeğe bir halka çeker. Silikon hattının her yerde aynı kalınlıkta olması için ucun hızı ve parçaya olan yüksekliği yol boyunca sabit tutulur.", src: "assets/projeler/kartezyen-tezgah/uygulama-silikon.mp4", kapak: "assets/projeler/kartezyen-tezgah/silikon-kafa.jpg" },
+      { baslik: "CNC işleme", metin: "Z eksenine spindle ve kesici takım bağlanır. İki ucundan sabitlenen blokta önce ortadaki dairesel cep boşaltılır, ardından çevresine iç içe iki kanal işlenir. Kesme kuvvetleri kafayı yana ittiği için burada köprünün ve lineer rayların rijitliği öne çıkar.", src: "assets/projeler/kartezyen-tezgah/uygulama-cnc-v2.mp4", kapak: "assets/projeler/kartezyen-tezgah/cnc-kafa-v2.jpg" },
+      { baslik: "Lazer kesim", metin: "Z eksenine lazer kafası bağlanır. Kafa önce iki dairesel deliği, ardından parçanın dış konturunu keser; kesilen parça sacdan ayrılır. Kesim çizgisinin kalitesi eksenlerin yolu ne kadar hassas izlediğine bağlıdır; Y eksenindeki iki servo bu tür işler içindir.", src: "assets/projeler/kartezyen-tezgah/uygulama-lazer-v2.mp4", kapak: "assets/projeler/kartezyen-tezgah/lazer-kafa.jpg" },
+      { baslik: "Silikon uygulama", metin: "Z eksenine silikon kartuşu ve dozaj ucu bağlanır. Uç, önce çerçevenin çevresine kesintisiz bir hat, ardından ortadaki göbeğe bir halka çeker. Silikon hattının her yerde aynı kalınlıkta olması için ucun hızı ve parçaya olan yüksekliği yol boyunca sabit tutulur.", src: "assets/projeler/kartezyen-tezgah/uygulama-silikon-v2.mp4", kapak: "assets/projeler/kartezyen-tezgah/silikon-kafa.jpg" },
     ],
     feaGorseller: [],
   },
