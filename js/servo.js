@@ -7,19 +7,6 @@
   const row = (k, v, cls = "") => `<div class="out-row ${cls}"><span>${k}</span><b>${v}</b></div>`;
   const kacis = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-  // Nominal devirden sonra tork düşer: katalog eğrisinden, verilen devirdeki tork
-  const tork = (T, n0, uc, n) => {
-    if (n <= n0) return T;
-    let [a, ya] = [n0, 1];
-    for (const [b, yb] of uc) {
-      if (n <= b) return T * (ya + ((yb - ya) * (n - a)) / (b - a));
-      [a, ya] = [b, yb];
-    }
-    return 0;
-  };
-  const tepe = (m, n) => tork(m.Tp, m.n, m.p, n);
-  const surekli = (m, n) => tork(m.Tn, m.n, m.c, n);
-
   // ---------- Sipariş kodu ve sürücü ----------
   const kod = (m, fren) => {
     const ad = `SV-${m.s}${m.k}`;
@@ -65,19 +52,19 @@
     const rms = Math.sqrt(f.reduce((s, [T, t]) => s + T * T * t, 0) / top);
     const tepeT = Math.max(...f.filter((x) => x[2] !== "bekle").map((x) => Math.abs(x[0])));
     const sabit = Math.max(...f.filter((x) => x[2] === "sabit").map((x) => Math.abs(x[0])));
-    const nrms = h.n * Math.sqrt((2 * ((2 * h.ta) / 3 + h.tc)) / top);
+    const nrms = h.n * Math.sqrt((2 * ((2 * h.ta) / 3 + h.tc)) / top); // yalnız grafikte
     return { rms, tepeT, sabit, nrms };
   }
 
   function incele(m, v, h) {
     const Jm = v.fren ? m.Jb : m.J, y = yukle(v, h, Jm);
+    // Seçim nominal devre göre: çalışma devri nominal devri aşamaz, tork da bu bölgedeki sabit değerdir
     const o = {
-      devir: h.n / m.nm,
-      tepe: (y.tepeT * v.sf) / tepe(m, h.n),
-      sure: Math.max((y.rms * v.sf) / surekli(m, y.nrms), h.tc > 0 && h.n <= m.nm ? y.sabit / surekli(m, h.n) : 0),
+      devir: h.n / m.n,
+      tepe: (y.tepeT * v.sf) / m.Tp,
+      sure: Math.max((y.rms * v.sf) / m.Tn, h.tc > 0 ? y.sabit / m.Tn : 0),
       atalet: h.Jy / (Jm * K) / v.oran,
     };
-    if (h.n > m.nm) o.tepe = o.sure = Infinity;
     const enk = Math.max(o.devir, o.tepe, o.sure, o.atalet);
     return { m, y, o, Jm, jo: h.Jy / (Jm * K), enk, ok: enk <= 1 };
   }
@@ -104,9 +91,9 @@
 
   const cubuk = (ad, x, metin) => `<div class="sv-cubuk"><span>${ad}</span><b>${metin}</b><div class="bar"><div class="${x <= 1 ? "ok" : "bad"}" style="width:${Math.min(x, 1) * 100}%"></div></div></div>`;
   const cubuklar = (r, v, h) => {
-    const y = (x) => (Number.isFinite(x) ? "%" + fmt(x * 100, 0) : "devir sınırı aşıldı");
+    const y = (x) => "%" + fmt(x * 100, 0);
     return cubuk("Sürekli tork", r.o.sure, y(r.o.sure)) + cubuk("Tepe tork", r.o.tepe, y(r.o.tepe)) +
-      cubuk("Devir", r.o.devir, `${fmt(h.n, 0)} / ${fmt(r.m.nm, 0)} d/dk`) + cubuk("Atalet oranı", r.o.atalet, `${fmt(r.jo, 1)} : 1`);
+      cubuk("Devir (nominale göre)", r.o.devir, `${fmt(h.n, 0)} / ${fmt(r.m.n, 0)} d/dk`) + cubuk("Atalet oranı", r.o.atalet, `${fmt(r.jo, 1)} : 1`);
   };
 
   // Tork-devir grafiği: katalog eğrisi + bu işin çalışma noktaları
@@ -122,20 +109,20 @@
       ${yt.map((t) => `<line x1="${L}" x2="${W - R}" y1="${Y(t)}" y2="${Y(t)}" class="iz"/><text x="${L - 6}" y="${Y(t) + 4}" text-anchor="end">${fmt(t, 2)}</text>`).join("")}
       ${tikler.map((n) => `<text x="${X(n)}" y="${H - 14}" text-anchor="middle">${fmt(n, 0)}</text>`).join("")}
       <text x="${W - R}" y="${H - 1}" text-anchor="end">d/dk</text><text x="4" y="11">N·m</text>
+      <line x1="${X(m.n)}" x2="${X(m.n)}" y1="${Y(m.Tp)}" y2="${Y(0)}" class="iz nom"/><text x="${X(m.n) + 6}" y="${Y(0) - 6}">nominal devir</text>
       <path d="${cizgi(m.Tp, m.p)}" class="tepe"/><path d="${cizgi(m.Tn, m.c)}" class="sur"/>
       <text x="${X(m.n * 0.04)}" y="${Y(m.Tp) + 16}">Tepe tork sınırı</text><text x="${X(m.n * 0.04)}" y="${Y(m.Tn) - 7}">Sürekli tork sınırı</text>
       ${nokta(h.n, r.y.tepeT, "ntepe", "Gereken tepe tork")}${nokta(r.y.nrms, r.y.rms, "nsur", "Gereken sürekli (RMS) tork")}
     </svg><figcaption><span class="ntepe">Bu işin tepe torku: ${fmt(r.y.tepeT, 2)} N·m</span><span class="nsur">Sürekli (RMS) tork: ${fmt(r.y.rms, 2)} N·m</span></figcaption>
-    ${m.ce ? `<p class="calc-note">Bu motorun ${m.s === "X3" ? "tork-devir eğrisi" : "sürekli tork eğrisi"} kaynakta yok; nominal devrin üstü temkinli yaklaşımla çizildi.</p>` : ""}</figure>`;
+    ${m.ce ? `<p class="calc-note">Bu motorun ${m.s === "X3" ? "tork-devir eğrisi" : "sürekli tork eğrisi"} kaynakta yok; nominal devrin üstü temkinli yaklaşımla çizildi, seçimde kullanılmıyor.</p>` : ""}</figure>`;
   }
 
   function neden(r, v, h) {
     const p = [];
-    const ad = { sure: "sürekli tork", tepe: "tepe tork", devir: "devir", atalet: "atalet oranı" };
+    const ad = { sure: "sürekli tork", tepe: "tepe tork", devir: "nominal devir", atalet: "atalet oranı" };
     const en = Object.entries(r.o).sort((a, b) => b[1] - a[1])[0];
     p.push(`Dört şartı da sağlayan en küçük güçteki motor. Belirleyici olan ${ad[en[0]]}: sınıra göre doluluk %${fmt(en[1] * 100, 0)}.`);
     if (v.dikey) p.push(v.fren ? "Dikey eksen olduğu için frenli model seçildi; enerji kesilince yük düşmez." : "<b>Dikey eksende fren kapalı.</b> Enerji kesilince yük düşer, ayrı bir emniyet gerekir.");
-    if (h.n > r.m.n) p.push("Çalışma devri nominal devrin üstünde; torktaki düşüş hesaba katıldı.");
     return p.map((x) => `<p>${x}</p>`).join("");
   }
 
@@ -143,8 +130,8 @@
     const t = [];
     const enK = liste.reduce((s, r) => ((s[Object.entries(r.o).sort((a, b) => b[1] - a[1])[0][0]] = (s[Object.entries(r.o).sort((a, b) => b[1] - a[1])[0][0]] || 0) + 1), s), {});
     const yer = v.mek === "vida" ? "hatveyi büyütün" : "kasnağı büyütün";
-    const nmax = Math.max(...liste.map((r) => r.m.nm), 0);
-    if (h.n > nmax) t.push(`Gereken devir (${fmt(h.n, 0)} d/dk) listedeki motorların sınırını aşıyor: ${yer} veya redüksiyonu azaltın.`);
+    const nmax = Math.max(...liste.map((r) => r.m.n), 0);
+    if (h.n > nmax || (enK.devir || 0) >= liste.length / 4) t.push(`Gereken devir (${fmt(h.n, 0)} d/dk) ${h.n > nmax ? "listedeki bütün motorların" : "birçok motorun"} nominal devrini aşıyor: ${yer} veya redüksiyonu azaltın.`);
     if ((enK.atalet || 0) >= liste.length / 4) t.push(`Yük ataleti motorlara göre büyük: redüksiyon ekleyin${v.mek === "vida" ? "" : " veya kasnağı küçültün"}.`);
     if ((enK.sure || 0) + (enK.tepe || 0) >= liste.length / 4) t.push("Tork yetmiyor: hareket süresini uzatın, kütleyi azaltın veya redüksiyon ekleyin.");
     return t;
@@ -166,7 +153,7 @@
       const y = liste.sort((a, b) => a.enk - b.enk)[0], t = oneriler(liste, v, h);
       out.innerHTML = `<h3>Sonuç</h3><div class="verdict bad">Bu değerlerle listede uygun motor yok</div>
         ${t.length ? `<ul class="sv-liste">${t.map((x) => `<li>${x}</li>`).join("")}</ul>` : ""}
-        ${Number.isFinite(y.enk) ? `<h4 class="out-sub">En yakın motor: SV-${y.m.s}${y.m.k} (${guc(y.m.W)}, ${y.m.V} V)</h4>${cubuklar(y, v, h)}` : ""}${ozet}`;
+        ${`<h4 class="out-sub">En yakın motor: SV-${y.m.s}${y.m.k} (${guc(y.m.W)}, ${y.m.V} V)</h4>${cubuklar(y, v, h)}`}${ozet}`;
       return;
     }
     // Üç öneri: en küçük yeterli · aynı güçte başka tip · bir üst güç
@@ -227,7 +214,7 @@
     alt("Nominal tork", x.Tn, m.Tn, 2, "N·m", 3);
     alt("Tepe tork", x.Tp, m.Tp, 0.8, "N·m", 2);
     alt("Güç", x.W, m.W, 0.6, "W", 0);
-    alt("Nominal devir", x.n, m.n, 1, "d/dk", 0);
+    alt("Nominal devir", x.n, m.n, 2, "d/dk", 0);
     alt("Maks. devir", x.nm, m.nm, 0.4, "d/dk", 0);
     const ayni = (ad, hedef, bizde, ceza, birim) => {
       if (!hedef) return;
@@ -242,6 +229,8 @@
       fark.push(["Rotor ataleti", x.J, m.J, o > 0.5 && o < 2 ? "ok" : "az", "kg·cm²", 3]);
     }
     p += (m.oz || 0) * 0.12 + (m.s === "X3" ? 0.1 : 0) - (m.tr ? 0.02 : 0);
+    // Nominal devri veya torku yetmeyen motor, ikisini de sağlayanların arkasına düşer
+    if ((x.n && m.n < x.n * 0.97) || m.Tn < x.Tn * 0.97) p += 100;
     return { m, p, fark, eksik: fark.filter((f) => f[3] === "az").length };
   }
 
@@ -315,5 +304,5 @@
   document.querySelectorAll("#tab-secim form, #tab-muadil form").forEach((f) => f.addEventListener("submit", (e) => e.preventDefault()));
 
   hesapla(); muadil(); tablo();
-  window.SERVO = { hareket, yukle, incele, kodBul, muadilPuan, tepe, surekli };
+  window.SERVO = { hareket, yukle, incele, kodBul, muadilPuan };
 }
