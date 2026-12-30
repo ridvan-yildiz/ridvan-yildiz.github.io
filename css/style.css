@@ -478,3 +478,63 @@ html { scroll-padding-top: 120px; }
 .card.hazirlaniyor:hover { transform: none; box-shadow: none; border-color: var(--line); }
 .card.hazirlaniyor .ph { opacity: .55; }
 .card.hazirlaniyor .rozet { align-self: flex-start; margin-top: 14px; font-size: .8rem; font-weight: 600; color: var(--muted); border: 1px dashed var(--line); border-radius: 999px; padding: 4px 12px; }
+
+/* ---------- Servo motor seçimi ---------- */
+.sv-mek { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+.sv-mek input { position: absolute; opacity: 0; }
+.sv-mek label { position: relative; cursor: pointer; }
+.sv-mek span { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 10px; border: 1.5px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--muted); font-weight: 600; font-size: .95rem; }
+.sv-mek svg { width: 110px; max-width: 80%; fill: none; stroke: currentColor; stroke-width: 2.5; }
+.sv-mek input:checked + span { border-color: var(--accent); color: var(--text); background: var(--tint); }
+.sv-mek input:focus-visible + span { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+.fields [hidden] { display: none; }
+#tab-secim .fields label, #tab-muadil .fields label { justify-content: flex-end; }
+.sv-gelismis { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 14px; }
+.sv-gelismis summary { cursor: pointer; font-weight: 600; min-height: 32px; }
+.sv-onay { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: .92rem; cursor: pointer; }
+.sv-onay input { width: 20px; height: 20px; accent-color: var(--accent); flex: none; }
+.sv-ana { display: flex; flex-direction: column; gap: 2px; margin-bottom: 16px; }
+.sv-etiket { font-size: .85rem; }
+.sv-ana > span { color: var(--muted); }
+.sv-kod { font: 700 clamp(1.25rem, 4.6vw, 1.7rem)/1.25 "JetBrains Mono", monospace; overflow-wrap: anywhere; user-select: all; }
+.sv-cubuk { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; font-size: .9rem; margin-bottom: 10px; }
+.sv-cubuk span { color: var(--muted); }
+.sv-cubuk b { font-family: "JetBrains Mono", monospace; }
+.sv-cubuk .bar { grid-column: 1 / -1; height: 8px; }
+.sv-neden { margin: 16px 0; font-size: .93rem; }
+.sv-neden p { margin-bottom: 6px; }
+.sv-grafik { margin: 16px 0; }
+.sv-grafik svg { width: 100%; height: auto; display: block; }
+.sv-grafik text { font: 12px Inter, sans-serif; fill: var(--muted); }
+.sv-grafik .iz { stroke: var(--line); stroke-width: 1; }
+.sv-grafik path { fill: none; stroke-width: 2; stroke-linejoin: round; }
+.sv-grafik .tepe { stroke: var(--accent); }
+.sv-grafik .sur { stroke: var(--accent-2); }
+.sv-grafik circle { stroke: var(--card); stroke-width: 2; }
+.sv-grafik circle.ntepe { fill: var(--accent); }
+.sv-grafik circle.nsur { fill: var(--accent-2); }
+.sv-grafik figcaption { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: .84rem; color: var(--muted); }
+.sv-grafik figcaption span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 7px; }
+.sv-grafik figcaption .ntepe::before { background: var(--accent); }
+.sv-grafik figcaption .nsur::before { background: var(--accent-2); }
+.sv-diger { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin-top: 8px; }
+.sv-diger summary { cursor: pointer; }
+.sv-diger summary b { font-family: "JetBrains Mono", monospace; font-size: .92rem; }
+.sv-diger summary span { display: block; color: var(--muted); font-size: .84rem; }
+.sv-diger[open] summary { margin-bottom: 12px; }
+.sv-liste { padding-left: 20px; margin-bottom: 14px; font-size: .93rem; }
+.sv-arama { font: 16px "JetBrains Mono", monospace; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; min-height: 48px; width: 100%; }
+.sv-aday { display: grid; gap: 4px; margin-top: 6px; }
+.sv-aday button { font: inherit; font-size: .88rem; text-align: left; color: var(--muted); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; min-height: 44px; cursor: pointer; }
+.sv-aday button:hover { border-color: var(--text); }
+.sv-aday b { color: var(--text); font-family: "JetBrains Mono", monospace; margin-right: 6px; }
+.sv-bilgi { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; font-size: .92rem; margin-bottom: 14px; }
+.sv-bilgi a, .sv-kaynak a, .calc-out .calc-note a { color: var(--accent-2); text-decoration: underline; }
+.sv-fark { width: 100%; border-collapse: collapse; font-size: .86rem; margin-bottom: 12px; }
+.sv-fark th { text-align: right; font-size: .78rem; color: var(--muted); font-weight: 600; padding: 6px; border-bottom: 1px solid var(--line); vertical-align: bottom; }
+.sv-fark td { text-align: right; padding: 7px 6px; border-bottom: 1px solid var(--line); font-family: "JetBrains Mono", monospace; }
+.sv-fark td:first-child { text-align: left; font-family: inherit; color: var(--muted); }
+.sv-fark .uyari td:last-child { color: var(--bad); font-weight: 700; }
+.sv-kaynak { margin-top: 28px; max-width: 900px; }
+#tab-liste .fields { max-width: 280px; }
+@media (max-width: 600px) { .sv-grafik text { font-size: 16px; } }

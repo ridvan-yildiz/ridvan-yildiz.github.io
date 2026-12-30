@@ -12,7 +12,8 @@
   const SIRA = ["rulman", "mot", "mil", "pn", "hid", "vidali", "kay", "kesim", "pres", "yay"];
   const bar = document.querySelector(".calc-tabs");
   SIRA.forEach((id) => { const b = bar.querySelector(`[data-tab="${id}"]`); if (b) bar.appendChild(b); });
-  const tabs = document.querySelectorAll(".calc-tab");
+  const servo = bar.querySelector("a.calc-tab"); if (servo) bar.appendChild(servo); // ayrı sayfa bağlantısı sonda kalır
+  const tabs = document.querySelectorAll(".calc-tab[data-tab]");
   function showTab(name) {
     tabs.forEach((t) => t.classList.toggle("active", t.dataset.tab === name));
     document.querySelectorAll(".calc").forEach((s) => (s.hidden = s.id !== "tab-" + name));
