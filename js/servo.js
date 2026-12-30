@@ -178,20 +178,47 @@
 
   // ================= 2) MUADİL =================
   const sade = (s) => s.toUpperCase().replace(/İ/g, "I").replace(/[^A-Z0-9?]/g, "");
-  const RK = RAKIP.map((r) => ({ marka: r[0], V: r[1], kod: r[2], W: r[3], f: r[4], m: r[5], Tn: r[6], Tp: r[7], n: r[8], nm: r[9], J: r[10], a: sade(r[2]) }));
-  // Kod tam yazılmışsa (ek harflerle) kaydı döndürür
+  // "K40030H/T" gibi kodlar iki ayrı koda açılır
+  const RK = RAKIP.flatMap((r) => { const [k, ...ek] = r[2].split("/"); return [k, ...ek.map((e) => k.slice(0, -1) + e)].map((kod) => ({ marka: r[0], V: r[1], kod, W: r[3], f: r[4], m: r[5], Tn: r[6], Tp: r[7], n: r[8], nm: r[9], J: r[10], a: sade(kod) })); });
+  const uyar = (r, s, bas) => [...s].every((ch, i) => { const c = r.a[bas + i]; return c === "?" || c === ch; });
+
+  // Yazılanı ayır: marka adı, güç (400W, 0,75 kW) ve kalan kod
+  const MARKA = ["SCHNEIDER", "DELTA", "MITSUBISHI", "SIEMENS", "YASKAWA", "OMRON", "PANASONIC"];
+  const DOLGU = /^(ELECTRIC|LEXIUM|LXM\d\d|MELSERVO|MINAS|A6|SINAMICS|SIMOTICS|V90|SIGMA|SERVO|MOTORU?|AC|MARKA|MODEL)$/;
+  function ayir(q) {
+    let guc = null, marka = null;
+    const t = q.replace(/(\d+(?:[.,]\d+)?)\s*(kw|w)(?![a-z0-9])/i, (_, n, b) => { guc = parseFloat(n.replace(",", ".")) * (b.toLowerCase() === "kw" ? 1000 : 1); return " "; });
+    const kalan = t.split(/\s+/).filter((x) => {
+      const s = sade(x), m = s.length >= 4 && MARKA.find((y) => y.startsWith(s));
+      if (m) marka = m;
+      return s && !m && !DOLGU.test(s);
+    });
+    return { s: sade(kalan.join("")), guc, marka };
+  }
+  const suz = ({ guc, marka }) => RK.filter((r) => (!marka || sade(r.marka).startsWith(marka)) && (!guc || Math.abs(r.W / guc - 1) < 0.08));
+
+  // Kod tam yazılmışsa (ek harflerle) ya da tek bir modele uyuyorsa kaydı döndürür
   function kodBul(q) {
-    const s = sade(q);
-    const c = RK.filter((r) => s.length >= r.a.length && [...r.a].every((ch, i) => ch === "?" || ch === s[i])).sort((a, b) => b.a.length - a.a.length)[0];
+    const y = ayir(q), s = y.s;
+    if (s.length < 4) return null;
+    const c = RK.filter((r) => s.length >= r.a.length && uyar(r, s.slice(0, r.a.length), 0)).sort((a, b) => b.a.length - a.a.length)[0];
     // HG-SR…4 son eki 400 V motordur; değerleri listede yok
     if (c && c.a.startsWith("HGSR") && s[c.a.length] === "4") return null;
-    return c || null;
+    if (c) return c;
+    const tek = suz(y).filter((r) => s.length < r.a.length && uyar(r, s, 0));
+    return tek.length === 1 && s.length >= 5 ? tek[0] : null;
   }
-  const adaylar = (q) => {
-    const s = sade(q);
-    if (s.length < 2) return [];
-    return RK.filter((r) => [...s].every((ch, i) => i < r.a.length && (r.a[i] === "?" || r.a[i] === ch)) || sade(r.marka).includes(s)).slice(0, 8);
-  };
+  // Baştan uyanlar önce, sonra kodun ortasında geçenler; hiçbiri yoksa başı benzeyenler
+  function adaylar(q) {
+    const y = ayir(q), s = y.s, L = suz(y);
+    if (!s) return { liste: y.marka || y.guc ? L : [] };
+    if (s.length < 2) return { liste: [] };
+    const bas = L.filter((r) => uyar(r, s, 0));
+    const orta = L.filter((r) => !bas.includes(r) && [...r.a].some((_, i) => i && i + s.length <= r.a.length && uyar(r, s, i)));
+    if (bas.length || orta.length) return { liste: [...bas, ...orta] };
+    for (let n = s.length - 1; n >= 5; n--) { const b = L.filter((r) => uyar(r, s.slice(0, n), 0)); if (b.length) return { liste: b, benzer: true }; }
+    return { liste: [] };
+  }
 
   const M_ALAN = { "m-w": "W", "m-tn": "Tn", "m-tp": "Tp", "m-n": "n", "m-nm": "nm", "m-f": "f", "m-m": "m", "m-j": "J" };
   let secili = null;
@@ -243,28 +270,32 @@
 
   function muadil() {
     const q = $("m-kod").value.trim(), out = $("m-out"), kutu = $("m-aday");
-    const oneri = secili || !q ? [] : adaylar(q);
-    kutu.innerHTML = oneri.map((r) => `<button type="button" data-kod="${kacis(r.kod)}"><b>${kacis(r.kod.replace("?", "□"))}</b> ${kacis(r.marka)} · ${guc(r.W)}</button>`).join("");
+    const bul = secili || !q ? { liste: [] } : adaylar(q), oneri = bul.liste;
+    kutu.innerHTML = (bul.benzer ? '<p class="calc-note">Bu kod listede yok; başı benzeyen modeller:</p>' : "") + oneri.slice(0, 40).map((r) => `<button type="button" data-kod="${kacis(r.kod)}"><b>${kacis(r.kod.replace("?", "□"))}</b> ${kacis(r.marka)} · ${guc(r.W)}</button>`).join("");
     const x = {};
     Object.entries(M_ALAN).forEach(([id, k]) => { const s = val(id); x[k] = s > 0 ? s : null; });
     x.V = +$("m-v").value; const fren = $("m-fren").checked;
-    const bilinmeyen = q && !secili && !oneri.length
-      ? `<div class="sv-bilgi">“${kacis(q)}” kayıtlı listede yok. Motorun etiketindeki değerleri alttaki alanlara yazın; karşılığını onlarla bulurum. <a href="https://www.google.com/search?q=${encodeURIComponent(q + " servo motor datasheet rated torque")}" target="_blank" rel="noopener">Bu modelin kataloğunu web'de ara</a></div>` : "";
+    const duz = sade(q);
+    const ipucu = /^NEMA/.test(duz) ? "NEMA bir marka değil, flanş ölçüsüdür; tek başına motoru belirlemez."
+      : /^(MRJ|LXM|SGD|M[A-F]D[A-Z]|R88D|6SL3|ASD)/.test(duz) ? `“${kacis(q)}” motor değil, sürücü kodu. Motorun kendi etiketindeki kodu yazın.` : `“${kacis(q)}” kayıtlı listede yok.`;
+    const bilinmeyen = q && !secili && (!oneri.length || bul.benzer)
+      ? `<div class="sv-bilgi">${ipucu} Motorun etiketindeki değerleri (en az nominal tork ve devir) alanlara yazarsanız karşılığını onlarla bulurum. <a href="https://www.google.com/search?q=${encodeURIComponent(q + " servo motor datasheet rated torque")}" target="_blank" rel="noopener">Bu modelin kataloğunu web'de ara</a></div>` : "";
     // Tork yoksa güç ve devirden hesapla
     let not = "";
     if (!x.Tn && x.W && x.n) { x.Tn = (x.W * 9.55) / x.n; not = `Nominal tork güç ve devirden hesaplandı: ${fmt(x.Tn, 2)} N·m.`; }
     else if (!x.W && x.Tn && x.n) not = "";
-    if (!x.Tn) return void (out.innerHTML = `<h3>HCFA karşılığı</h3>${bilinmeyen}<p class="calc-note">Marka modelini yazın ya da en az <b>nominal torku</b> (veya güç ile nominal deviri) girin.</p>`);
+    if (!x.Tn) return void (out.innerHTML = `<h3>HCFA karşılığı</h3>${bilinmeyen}${oneri.length && !bul.benzer ? `<div class="sv-bilgi"><b>${oneri.length} model bulundu.</b> Kod kutusunun altındaki listeden sizinkini seçin.</div>` : `<p class="calc-note">Marka modelini yazın ya da en az <b>nominal torku</b> (veya güç ile nominal deviri) girin.</p>`}`);
     const s = HCFA.filter((m) => m.V === x.V && !(fren && m.Tp && !m.Jb)).map((m) => muadilPuan(m, x)).sort((a, b) => a.p - b.p);
     const ilk = s[0];
     // Nominal torku belirgin düşük kalan motor muadil sayılmaz
     if (!ilk || ilk.m.Tn < x.Tn * 0.9) return void (out.innerHTML = `<h3>HCFA karşılığı</h3>${bilinmeyen}<div class="verdict bad">Bu torkta ${x.V} V HCFA motor listede yok${x.V === 220 ? ", 380 V sınıfını deneyin" : ""}.</div>`);
     const ad = secili ? secili.kod.replace("?", "□") : "Girilen motor";
     const kotu = ilk.fark.filter((f) => f[3] === "az").map((f) => f[0].toLocaleLowerCase("tr-TR"));
+    const iri = ilk.m.Tn > x.Tn * 1.5;
     out.innerHTML = `<h3>HCFA karşılığı</h3>${bilinmeyen}
       <div class="sv-ana"><span class="sv-etiket">${secili ? kacis(secili.marka) + " " + kacis(ad) + " yerine" : "Girilen değerlere göre"}</span>
         <b class="sv-kod">${kod(ilk.m, fren)}</b><span>${guc(ilk.m.W)} · ${ilk.m.V} V · ${ilk.m.t}${fren ? " · frenli" : ""}</span></div>
-      <div class="verdict ${kotu.length ? "bad" : "ok"}">${kotu.length ? "En yakın motor, ama farkı var: " + kotu.join(", ") : "Girilen değerlerin hepsini karşılıyor"}</div>
+      <div class="verdict ${kotu.length || iri ? "bad" : "ok"}">${iri ? `Tam karşılığı yok. ${x.V} V HCFA serisinde bu tork ve devirdeki en yakın motor belirgin büyük${kotu.length ? "; farklar: " + kotu.join(", ") : ""}` : kotu.length ? "En yakın motor, ama farkı var: " + kotu.join(", ") : "Girilen değerlerin hepsini karşılıyor"}</div>
       ${muadilTablo(ilk, ad)}
       ${not ? `<p class="calc-note">${not}</p>` : ""}
       <h4 class="out-sub">Motor bilgileri</h4>${kunye(ilk.m, fren)}
