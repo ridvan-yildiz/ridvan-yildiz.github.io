@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HCFA Servo Motor Seçimi | Rıdvan Yıldız</title>
+  <meta name="description" content="HCFA servo motor seçimi: mekanizma ve yükü girin, uygun motoru görün. Başka marka servo motorun HCFA muadilini model koduyla veya etiket değerleriyle bulun." />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#0d1117" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Rıdvan Yıldız" />
+  <meta property="og:title" content="HCFA Servo Motor Seçimi | Rıdvan Yıldız" />
+  <meta property="og:description" content="HCFA servo motor seçimi: mekanizma ve yükü girin, uygun motoru görün. Başka marka servo motorun HCFA muadilini model koduyla veya etiket değerleriyle bulun." />
+  <meta property="og:url" content="https://ridvan-yildiz.github.io/servo-secim.html" />
+  <meta property="og:image" content="https://ridvan-yildiz.github.io/assets/og-gorsel.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="tr_TR" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=2026123001" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="container nav">
+      <a href="index.html" class="logo">RIDVAN<span>.</span>YILDIZ</a>
+      <button class="menu-btn" aria-label="Menü">☰</button>
+      <ul class="nav-links">
+        <li><a href="index.html#projeler">Projeler</a></li>
+        <li><a href="hesaplar.html" class="active">Hesaplar</a></li>
+        <li><a href="tablolar.html">Tablolar</a></li>
+        <li><a href="kutuphane.html">Kütüphane</a></li>
+        <li><a href="index.html#hakkimda">Hakkımda</a></li>
+        <li><a href="index.html#iletisim">İletişim</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="p-hero ince">
+    <div class="container">
+      <h1>HCFA Servo Motor Seçimi</h1>
+      <p class="lead">Mekanizmanızı girin, işe yeten en küçük motoru görün. Elinizde başka marka bir motor varsa HCFA karşılığını bulun.</p>
+      <div class="calc-tabs" role="tablist">
+        <button class="calc-tab active" role="tab" aria-selected="true" data-tab="secim">Mekanizmaya göre seç</button>
+        <button class="calc-tab" role="tab" aria-selected="false" data-tab="muadil">Muadil bul</button>
+        <button class="calc-tab" role="tab" aria-selected="false" data-tab="liste">Bütün motorlar</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="container calc-wrap">
+    <section class="calc" id="tab-secim">
+      <div class="calc-grid">
+        <form class="calc-form">
+          <h2>Mekanizma ve hareket</h2>
+          <p class="calc-note">Alanlar örnek değerlerle dolu; kendi değerlerinizi yazdıkça sonuç güncellenir.</p>
+          <div class="sv-mek" role="radiogroup" aria-label="Mekanizma">
+            <label><input type="radio" id="s-vida" name="s-mek" value="vida" checked /><span><svg viewBox="0 0 120 44" aria-hidden="true"><path d="M4 30h112"/><path d="M14 26l5 8M24 26l5 8M34 26l5 8M84 26l5 8M94 26l5 8M104 26l5 8"/><rect x="46" y="8" width="30" height="28" rx="3"/></svg>Vidalı mil</span></label>
+            <label><input type="radio" id="s-kayis" name="s-mek" value="kayis" /><span><svg viewBox="0 0 120 44" aria-hidden="true"><circle cx="20" cy="28" r="11"/><circle cx="100" cy="28" r="11"/><path d="M20 17h80M20 39h80"/><rect x="46" y="4" width="28" height="13" rx="2"/></svg>Kayış-kasnak</span></label>
+          </div>
+          <div class="fields">
+            <label><span>Eksen yönü</span><select id="s-yon"><option value="0">Yatay</option><option value="1">Dikey</option></select></label>
+            <label><span>Taşınan toplam kütle [kg]</span><input id="s-m" type="number" inputmode="decimal" value="25" min="0" step="any" /></label>
+            <label><span>Strok [mm]</span><input id="s-s" type="number" inputmode="decimal" value="500" min="0" step="any" /></label>
+            <label><span>Bu stroku alma süresi [s]</span><input id="s-t" type="number" inputmode="decimal" value="1.5" min="0" step="any" /></label>
+            <label><span>Hareketler arası bekleme [s]</span><input id="s-bek" type="number" inputmode="decimal" value="1" min="0" step="any" /></label>
+            <label data-mek="vida"><span>Hatve [mm]</span><input id="s-ph" type="number" inputmode="decimal" value="10" min="0" step="any" /></label>
+            <label data-mek="vida"><span>Mil çapı [mm]</span><input id="s-dm" type="number" inputmode="decimal" value="20" min="0" step="any" /></label>
+            <label data-mek="vida"><span>Mil boyu [mm]</span><input id="s-lm" type="number" inputmode="decimal" value="700" min="0" step="any" /></label>
+            <label data-mek="kayis" hidden><span>Kasnak çapı [mm]</span><input id="s-d" type="number" inputmode="decimal" value="50" min="0" step="any" /></label>
+            <label><span>Redüksiyon oranı (yoksa 1)</span><input id="s-i" type="number" inputmode="decimal" value="1" min="0" step="any" /></label>
+          </div>
+          <details class="sv-gelismis">
+            <summary>Gelişmiş ayarlar</summary>
+            <div class="fields">
+              <label><span>Besleme</span><select id="s-volt"><option value="220">220 V</option><option value="380">380 V</option><option value="0">Fark etmez</option></select></label>
+              <label><span>Seri</span><select id="s-seri"><option value="X">X2 / X6 (Y7, X5, X2E sürücü)</option><option value="X3">X3 (X3E sürücü)</option><option value="0">Hepsi</option></select></label>
+            <label><span>Hızlanma süresi (hareketin yüzdesi) [%]</span><input id="s-ivme" type="number" inputmode="decimal" value="25" min="0" step="any" /></label>
+            <label><span>Tork güvenlik katsayısı</span><input id="s-sf" type="number" inputmode="decimal" value="1.3" min="0" step="any" /></label>
+            <label><span>Atalet oranı sınırı (yük / rotor)</span><input id="s-oran" type="number" inputmode="decimal" value="10" min="0" step="any" /></label>
+            <label><span>Dış kuvvet (kesme, itme) [N]</span><input id="s-fd" type="number" inputmode="decimal" value="0" min="0" step="any" /></label>
+            <label><span>Kızak sürtünme katsayısı</span><input id="s-mu" type="number" inputmode="decimal" value="0.01" min="0" step="any" /></label>
+            <label><span>Mekanik verim (0–1)</span><input id="s-eta" type="number" inputmode="decimal" value="0.9" min="0" step="any" /></label>
+            <label data-mek="kayis" hidden><span>Kasnakların toplam ataleti [kg·cm²]</span><input id="s-jk" type="number" inputmode="decimal" value="1" min="0" step="any" /></label>
+            <label><span>Kaplin / redüktör ataleti (motor tarafı) [kg·cm²]</span><input id="s-jr" type="number" inputmode="decimal" value="0.1" min="0" step="any" /></label>
+            </div>
+            <label class="sv-onay"><input id="s-fren" type="checkbox" /> <span>Frenli motor (dikey eksende otomatik açılır)</span></label>
+            <p class="calc-note">Atalet oranı sınırı HCFA kataloğunda verilmiyor; 10 yaygın kullanılan güvenli bir değerdir. Yavaş ve hassas olmayan işlerde yükseltilebilir.</p>
+          </details>
+        </form>
+        <div class="calc-out" id="s-out" aria-live="polite"></div>
+      </div>
+      <details class="formula">
+        <summary>Kullanılan formüller</summary>
+        <p>Hareket: trapez hız profili, t<sub>a</sub> = pay · t, &nbsp; v = s / (t − t<sub>a</sub>), &nbsp; a = v / t<sub>a</sub></p>
+        <p>Motor devri: vidalı mil n = v / P<sub>h</sub> · i · 60, &nbsp; kayış n = v / (π·D) · i · 60</p>
+        <p>Kuvvet: F = m·a + μ·m·g (yatay) veya m·g (dikey) + F<sub>dış</sub></p>
+        <p>Tork: T = F · r / (i·η) + (J<sub>rotor</sub> + J<sub>dönen</sub>) · α, &nbsp; r = P<sub>h</sub>/2π veya D/2</p>
+        <p>Sürekli tork: T<sub>rms</sub> = √(Σ T²·t / t<sub>çevrim</sub>) &nbsp; (gidiş, bekleme, dönüş, bekleme; dikeyde beklerken yükü tutma dahil)</p>
+        <p>Şartlar: T<sub>rms</sub>·SF ≤ sürekli tork, &nbsp; T<sub>tepe</sub>·SF ≤ o devirdeki tepe tork, &nbsp; n ≤ n<sub>maks</sub>, &nbsp; J<sub>yük</sub>/J<sub>rotor</sub> ≤ sınır</p>
+      </details>
+    </section>
+
+    <section class="calc" id="tab-muadil" hidden>
+      <div class="calc-grid">
+        <form class="calc-form">
+          <h2>Elinizdeki motor</h2>
+          <label class="full"><span>Marka modeli (etiketteki kod)</span><input class="sv-arama" id="m-kod" type="text" autocomplete="off" spellcheck="false" placeholder="ör. BCH2LF0433, HG-KR43, SGM7J-04A" /></label>
+          <div id="m-aday" class="sv-aday"></div>
+          <p class="calc-note">Kayıtlı markalar: Schneider BCH2, Delta ECMA / A3 / B3, Mitsubishi HG, Siemens 1FL6 (düşük atalet), Yaskawa SGM7J. Listede yoksa etiketteki değerleri yazın.</p>
+          <div class="fields">
+            <label><span>Nominal tork [N·m]</span><input id="m-tn" type="number" inputmode="decimal" value="" min="0" step="any" /></label>
+            <label><span>Güç [W]</span><input id="m-w" type="number" inputmode="decimal" value="" min="0" step="any" /></label>
+            <label><span>Nominal devir [d/dk]</span><input id="m-n" type="number" inputmode="decimal" value="" min="0" step="any" /></label>
+            <label><span>Tepe tork [N·m]</span><input id="m-tp" type="number" inputmode="decimal" value="" min="0" step="any" /></label>
+            <label><span>Maks. devir [d/dk]</span><input id="m-nm" type="number" inputmode="decimal" value="" min="0" step="any" /></label>
+            <label><span>Flanş ölçüsü [mm]</span><input id="m-f" type="number" inputmode="decimal" value="" min="0" step="any" /></label>
+            <label><span>Mil çapı [mm]</span><input id="m-m" type="number" inputmode="decimal" value="" min="0" step="any" /></label>
+            <label><span>Rotor ataleti [kg·cm²]</span><input id="m-j" type="number" inputmode="decimal" value="" min="0" step="any" /></label>
+            <label><span>Besleme</span><select id="m-v"><option value="220">200–240 V</option><option value="380">380–480 V</option></select></label>
+          </div>
+          <label class="sv-onay"><input id="m-fren" type="checkbox" /> <span>Motorda fren var</span></label>
+          <p class="calc-note">Nominal tork yeterli; ne kadar çok değer girerseniz karşılık o kadar isabetli olur.</p>
+        </form>
+        <div class="calc-out" id="m-out" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="calc tablo" id="tab-liste" hidden>
+      <div class="fields"><label><span>Seri</span><select id="l-seri"><option value="0">Hepsi</option><option value="X2220">X2, 220 V</option><option value="X6380">X6, 380 V</option><option value="X3220">X3, 220 V</option><option value="X0220">X0, 220 V</option></select></label></div>
+      <div class="scroll tablo-wrap"><table><thead><tr><th>Model</th><th>V</th><th>Güç [W]</th><th>Flanş</th><th>Mil</th><th>Nominal tork [N·m]</th><th>Tepe tork [N·m]</th><th>Nominal devir</th><th>Maks. devir</th><th>J [kg·cm²]</th><th>J frenli</th><th>Tip</th></tr></thead><tbody id="l-govde"></tbody></table></div>
+      <p class="calc-note">X2'nin 220 V modellerinin çoğunun aynı değerlerde 23-bit enkoderli X6 karşılığı vardır. X0 için tepe tork ve atalet yayınlanmadığından bu seri hesaplı seçime girmez.</p>
+    </section>
+
+    <p class="calc-note sv-kaynak"><b>Bu bir ön seçimdir.</b> Sipariş vermeden önce modeli, stok durumunu ve sürücü uyumunu HCFA veya yetkili satıcısıyla doğrulayın. Bu sayfa HCFA'nın resmi sayfası değildir. Kaynaklar: HCFA Servo Motor Catalog 2024.3 V4.0, SV-X3E User Manual V5.1, <a href="https://www.mergemotion.com.tr/ac-servo-motor-ve-servo-suruculeri/" target="_blank" rel="noopener">2026 HCFA Türkiye Kataloğu</a> ve diğer markaların kendi katalogları.</p>
+  </main>
+
+  <footer>
+    <div class="container">© <span id="yil"></span> Rıdvan Yıldız · Mekanik Tasarım &amp; Ar-Ge Mühendisi</div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/servo-veri.js?v=2026123001"></script>
+  <script src="js/servo.js?v=2026123001"></script>
+</body>
+</html>
