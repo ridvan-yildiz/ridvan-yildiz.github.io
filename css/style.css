@@ -539,3 +539,4 @@ html { scroll-padding-top: 120px; }
 .sv-kaynak { margin-top: 28px; max-width: 900px; }
 #tab-liste .fields { max-width: 280px; }
 @media (max-width: 600px) { .sv-grafik text { font-size: 16px; } }
+.sv-aday { max-height: 340px; overflow-y: auto; }
