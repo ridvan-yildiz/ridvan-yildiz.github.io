@@ -185,11 +185,17 @@
   // Yazılanı ayır: marka adı, güç (400W, 0,75 kW) ve kalan kod
   const MARKA = ["SCHNEIDER", "DELTA", "MITSUBISHI", "SIEMENS", "YASKAWA", "OMRON", "PANASONIC"];
   const DOLGU = /^(ELECTRIC|LEXIUM|LXM\d\d|MELSERVO|MINAS|A6|SINAMICS|SIMOTICS|V90|SIGMA|SERVO|MOTORU?|AC|MARKA|MODEL)$/;
+  // Marka adındaki yazım hataları (Scheinder, Schenider…) için harf farkı
+  const farkli = (a, b) => {
+    let d = [...b, 0].map((_, i) => i);
+    for (let i = 1; i <= a.length; i++) { const y = [i]; for (let j = 1; j <= b.length; j++) y[j] = Math.min(y[j - 1] + 1, d[j] + 1, d[j - 1] + (a[i - 1] !== b[j - 1])); d = y; }
+    return d[b.length];
+  };
   function ayir(q) {
     let guc = null, marka = null;
     const t = q.replace(/(\d+(?:[.,]\d+)?)\s*(kw|w)(?![a-z0-9])/i, (_, n, b) => { guc = parseFloat(n.replace(",", ".")) * (b.toLowerCase() === "kw" ? 1000 : 1); return " "; });
     const kalan = t.split(/\s+/).filter((x) => {
-      const s = sade(x), m = s.length >= 4 && MARKA.find((y) => y.startsWith(s));
+      const s = sade(x), m = MARKA.find((y) => (s.length >= 4 && y.startsWith(s)) || (/^[A-Z]{5,}$/.test(s) && farkli(s, y) <= 2));
       if (m) marka = m;
       return s && !m && !DOLGU.test(s);
     });
@@ -206,12 +212,12 @@
     if (c && c.a.startsWith("HGSR") && s[c.a.length] === "4") return null;
     if (c) return c;
     const tek = suz(y).filter((r) => s.length < r.a.length && uyar(r, s, 0));
-    return tek.length === 1 && s.length >= 5 ? tek[0] : null;
+    return tek.length && s.length >= 5 && tek.every((r) => r.kod === tek[0].kod) ? tek[0] : null;
   }
   // Baştan uyanlar önce, sonra kodun ortasında geçenler; hiçbiri yoksa başı benzeyenler
   function adaylar(q) {
     const y = ayir(q), s = y.s, L = suz(y);
-    if (!s) return { liste: y.marka || y.guc ? L : [] };
+    if (!s) return { liste: y.marka || y.guc ? [...L].sort((a, b) => a.W - b.W) : [] };
     if (s.length < 2) return { liste: [] };
     const bas = L.filter((r) => uyar(r, s, 0));
     const orta = L.filter((r) => !bas.includes(r) && [...r.a].some((_, i) => i && i + s.length <= r.a.length && uyar(r, s, i)));
@@ -270,8 +276,8 @@
 
   function muadil() {
     const q = $("m-kod").value.trim(), out = $("m-out"), kutu = $("m-aday");
-    const bul = secili || !q ? { liste: [] } : adaylar(q), oneri = bul.liste;
-    kutu.innerHTML = (bul.benzer ? '<p class="calc-note">Bu kod listede yok; başı benzeyen modeller:</p>' : "") + oneri.slice(0, 40).map((r) => `<button type="button" data-kod="${kacis(r.kod)}"><b>${kacis(r.kod.replace("?", "□"))}</b> ${kacis(r.marka)} · ${guc(r.W)}</button>`).join("");
+    const bul = secili || !q ? { liste: [] } : adaylar(q), oneri = bul.liste.filter((r, i, l) => l.findIndex((o) => o.kod === r.kod) === i);
+    kutu.innerHTML = (bul.benzer ? '<p class="calc-note">Bu kod listede yok; başı benzeyen modeller:</p>' : "") + oneri.slice(0, 200).map((r) => `<button type="button" data-kod="${kacis(r.kod)}"><b>${kacis(r.kod.replace("?", "□"))}</b> ${kacis(r.marka)} · ${guc(r.W)}</button>`).join("");
     const x = {};
     Object.entries(M_ALAN).forEach(([id, k]) => { const s = val(id); x[k] = s > 0 ? s : null; });
     x.V = +$("m-v").value; const fren = $("m-fren").checked;
@@ -280,6 +286,9 @@
       : /^(MRJ|LXM|SGD|M[A-F]D[A-Z]|R88D|6SL3|ASD)/.test(duz) ? `“${kacis(q)}” motor değil, sürücü kodu. Motorun kendi etiketindeki kodu yazın.` : `“${kacis(q)}” kayıtlı listede yok.`;
     const bilinmeyen = q && !secili && (!oneri.length || bul.benzer)
       ? `<div class="sv-bilgi">${ipucu} Motorun etiketindeki değerleri (en az nominal tork ve devir) alanlara yazarsanız karşılığını onlarla bulurum. <a href="https://www.google.com/search?q=${encodeURIComponent(q + " servo motor datasheet rated torque")}" target="_blank" rel="noopener">Bu modelin kataloğunu web'de ara</a></div>` : "";
+    const esler = secili ? RK.filter((r) => r.kod === secili.kod) : [];
+    const nokta = (secili && (esler.length > 1 || secili.n > 3000))
+      ? `<div class="sv-bilgi">${esler.length > 1 ? `Bu motorun nominal devri beslemeye göre değişir: ${esler.map((r) => `${r.V === 220 ? "230" : "400"} V'ta ${fmt(r.n, 0)} d/dk`).join(", ")}. Besleme alanından seçin. ` : ""}${secili.n > 3000 ? "HCFA motorların nominal devri en çok 3.000 d/dk. Makineniz daha yavaş çalışıyorsa nominal devir alanına gerçek çalışma devrini yazın." : ""}</div>` : "";
     // Tork yoksa güç ve devirden hesapla
     let not = "";
     if (!x.Tn && x.W && x.n) { x.Tn = (x.W * 9.55) / x.n; not = `Nominal tork güç ve devirden hesaplandı: ${fmt(x.Tn, 2)} N·m.`; }
@@ -288,7 +297,7 @@
     const s = HCFA.filter((m) => m.V === x.V && !(fren && m.Tp && !m.Jb)).map((m) => muadilPuan(m, x)).sort((a, b) => a.p - b.p);
     const ilk = s[0];
     // Nominal torku belirgin düşük kalan motor muadil sayılmaz
-    if (!ilk || ilk.m.Tn < x.Tn * 0.9) return void (out.innerHTML = `<h3>HCFA karşılığı</h3>${bilinmeyen}<div class="verdict bad">Bu torkta ${x.V} V HCFA motor listede yok${x.V === 220 ? ", 380 V sınıfını deneyin" : ""}.</div>`);
+    if (!ilk || ilk.m.Tn < x.Tn * 0.9) return void (out.innerHTML = `<h3>HCFA karşılığı</h3>${bilinmeyen}<div class="verdict bad">Bu torkta ${x.V} V HCFA motor listede yok${x.V === 220 ? ", 380 V sınıfını deneyin" : ""}.</div>${nokta}`);
     const ad = secili ? secili.kod.replace("?", "□") : "Girilen motor";
     const kotu = ilk.fark.filter((f) => f[3] === "az").map((f) => f[0].toLocaleLowerCase("tr-TR"));
     const iri = ilk.m.Tn > x.Tn * 1.5;
@@ -296,6 +305,7 @@
       <div class="sv-ana"><span class="sv-etiket">${secili ? kacis(secili.marka) + " " + kacis(ad) + " yerine" : "Girilen değerlere göre"}</span>
         <b class="sv-kod">${kod(ilk.m, fren)}</b><span>${guc(ilk.m.W)} · ${ilk.m.V} V · ${ilk.m.t}${fren ? " · frenli" : ""}</span></div>
       <div class="verdict ${kotu.length || iri ? "bad" : "ok"}">${iri ? `Tam karşılığı yok. ${x.V} V HCFA serisinde bu tork ve devirdeki en yakın motor belirgin büyük${kotu.length ? "; farklar: " + kotu.join(", ") : ""}` : kotu.length ? "En yakın motor, ama farkı var: " + kotu.join(", ") : "Girilen değerlerin hepsini karşılıyor"}</div>
+      ${nokta}
       ${muadilTablo(ilk, ad)}
       ${not ? `<p class="calc-note">${not}</p>` : ""}
       <h4 class="out-sub">Motor bilgileri</h4>${kunye(ilk.m, fren)}
@@ -328,9 +338,10 @@
   $("tab-muadil").addEventListener("input", (e) => {
     if (e.target.id === "m-kod") return;
     // Listeden gelen değer elle değiştirilirse artık o model değildir
-    if (secili && M_ALAN[e.target.id]) { secili = null; $("m-kod").value = ""; }
+    if (secili && M_ALAN[e.target.id]) { secili = null; $("m-kod").value = ""; if (e.target.id === "m-n") $("m-w").value = $("m-nm").value = ""; } // gerçek çalışma devri yazıldı: eski güç ve maks. devir geçersiz
     muadil();
   });
+  $("m-v").addEventListener("change", () => { const r = secili && RK.find((x) => x.kod === secili.kod && x.V === +$("m-v").value); if (r) { doldur(r); muadil(); } });
   $("l-seri").addEventListener("change", tablo);
   document.querySelectorAll("#tab-secim form, #tab-muadil form").forEach((f) => f.addEventListener("submit", (e) => e.preventDefault()));
 
