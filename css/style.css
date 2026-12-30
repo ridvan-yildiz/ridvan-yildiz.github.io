@@ -507,6 +507,7 @@ html { scroll-padding-top: 120px; }
 .sv-grafik svg { width: 100%; height: auto; display: block; }
 .sv-grafik text { font: 12px Inter, sans-serif; fill: var(--muted); }
 .sv-grafik .iz { stroke: var(--line); stroke-width: 1; }
+.sv-grafik .nom { stroke: var(--muted); stroke-dasharray: 4 4; }
 .sv-grafik path { fill: none; stroke-width: 2; stroke-linejoin: round; }
 .sv-grafik .tepe { stroke: var(--accent); }
 .sv-grafik .sur { stroke: var(--accent-2); }
