@@ -183,8 +183,8 @@
   const uyar = (r, s, bas) => [...s].every((ch, i) => { const c = r.a[bas + i]; return c === "?" || c === ch; });
 
   // Yazılanı ayır: marka adı, güç (400W, 0,75 kW) ve kalan kod
-  const MARKA = ["SCHNEIDER", "DELTA", "MITSUBISHI", "SIEMENS", "YASKAWA", "OMRON", "PANASONIC"];
-  const DOLGU = /^(ELECTRIC|LEXIUM|LXM\d\d|MELSERVO|MINAS|A6|SINAMICS|SIMOTICS|V90|SIGMA|SERVO|MOTORU?|AC|MARKA|MODEL)$/;
+  const MARKA = ["SCHNEIDER", "DELTA", "MITSUBISHI", "SIEMENS", "YASKAWA", "OMRON", "PANASONIC", "BECKHOFF", "INOVANCE", "LEADSHINE", "LS"];
+  const DOLGU = /^(ELECTRIC|LEXIUM|LXM\d\d|MELSERVO|MINAS|A6|SINAMICS|SIMOTICS|V90|S120|S210|EASY|MECAPION|SIGMA|SERVO|MOTORU?|AC|MARKA|MODEL)$/;
   // Marka adındaki yazım hataları (Scheinder, Schenider…) için harf farkı
   const farkli = (a, b) => {
     let d = [...b, 0].map((_, i) => i);
@@ -195,7 +195,7 @@
     let guc = null, marka = null;
     const t = q.replace(/(\d+(?:[.,]\d+)?)\s*(kw|w)(?![a-z0-9])/i, (_, n, b) => { guc = parseFloat(n.replace(",", ".")) * (b.toLowerCase() === "kw" ? 1000 : 1); return " "; });
     const kalan = t.split(/\s+/).filter((x) => {
-      const s = sade(x), m = MARKA.find((y) => (s.length >= 4 && y.startsWith(s)) || (/^[A-Z]{5,}$/.test(s) && farkli(s, y) <= 2));
+      const s = sade(x), m = MARKA.find((y) => s === y || (s.length >= 4 && y.startsWith(s)) || (/^[A-Z]{5,}$/.test(s) && farkli(s, y) <= 2));
       if (m) marka = m;
       return s && !m && !DOLGU.test(s);
     });
@@ -314,9 +314,31 @@
   }
 
   // ================= 3) BÜTÜN MOTORLAR =================
+  const enYakin = (x) => { const s = HCFA.filter((m) => m.V === x.V).map((m) => muadilPuan(m, x)).sort((a, b) => a.p - b.p)[0]; return s && s.m.Tn >= x.Tn * 0.9 && s.m.Tn <= x.Tn * 1.5 ? s : null; };
+  const seriler = [...new Set(RK.map((r) => r.marka))].sort((a, b) => a.localeCompare(b, "tr"));
+  const markaAdi = (x) => x.split(" ")[0];
+  const HCFA_SERI = [["0", "Hepsi"], ["X2220", "X2, 220 V"], ["X6380", "X6, 380 V"], ["X3220", "X3, 220 V"], ["X0220", "X0, 220 V"]];
+  const sec = (l) => l.map(([v, t]) => `<option value="${kacis(v)}">${kacis(t)}</option>`).join("");
+  $("l-marka").innerHTML = sec([["HCFA", "HCFA"], ...[...new Set(seriler.map(markaAdi))].map((m) => [m, `${m === "LS" ? "LS Electric" : m} (${new Set(RK.filter((r) => markaAdi(r.marka) === m).map((r) => r.kod)).size} model)`])]);
+  function seriDoldur() {
+    const b = $("l-marka").value;
+    $("l-seri").innerHTML = sec(b === "HCFA" ? HCFA_SERI : [["0", "Hepsi"], ...seriler.filter((x) => markaAdi(x) === b).map((x) => [x, x])]);
+    tablo();
+  }
+  const bas = (l) => `<tr>${l.map((x) => `<th>${x}</th>`).join("")}</tr>`;
   function tablo() {
-    const s = $("l-seri").value;
-    $("l-govde").innerHTML = HCFA.filter((m) => s === "0" || m.s + m.V === s).map((m) => `<tr><td>${m.s}${m.k}</td><td>${m.V}</td><td>${fmt(m.W, 0)}</td><td>${m.f}</td><td>${m.m || "—"}</td><td>${fmt(m.Tn, 3)}</td><td>${m.Tp ? fmt(m.Tp, 2) : "—"}</td><td>${fmt(m.n, 0)}</td><td>${fmt(m.nm, 0)}</td><td>${m.J ? fmt(m.J, 3) : "—"}</td><td>${m.Jb ? fmt(m.Jb, 3) : "—"}</td><td>${m.t}</td></tr>`).join("");
+    const b = $("l-marka").value, s = $("l-seri").value, y = (x, d) => (x ? fmt(x, d) : "—");
+    $("l-not").hidden = b !== "HCFA"; $("l-ipucu").hidden = b === "HCFA";
+    if (b === "HCFA") {
+      $("l-bas").innerHTML = bas(["Model", "V", "Güç [W]", "Flanş", "Mil", "Nominal tork [N·m]", "Tepe tork [N·m]", "Nominal devir", "Maks. devir", "J [kg·cm²]", "J frenli", "Tip"]);
+      $("l-govde").innerHTML = HCFA.filter((m) => s === "0" || m.s + m.V === s).map((m) => `<tr><td>${m.s}${m.k}</td><td>${m.V}</td><td>${fmt(m.W, 0)}</td><td>${m.f}</td><td>${m.m || "—"}</td><td>${fmt(m.Tn, 3)}</td><td>${y(m.Tp, 2)}</td><td>${fmt(m.n, 0)}</td><td>${fmt(m.nm, 0)}</td><td>${y(m.J, 3)}</td><td>${y(m.Jb, 3)}</td><td>${m.t}</td></tr>`).join("");
+      return;
+    }
+    $("l-bas").innerHTML = bas(["Model", "HCFA karşılığı", "V", "Güç [W]", "Nominal tork [N·m]", "Nominal devir", "Tepe tork [N·m]", "Maks. devir", "Flanş", "Mil", "J [kg·cm²]"]);
+    $("l-govde").innerHTML = RK.map((r, i) => [r, i]).filter(([r]) => markaAdi(r.marka) === b && (s === "0" || r.marka === s)).map(([r, i]) => {
+      const e = enYakin(r), f = e && e.fark.some((z) => z[3] === "az" && /tork|devir/i.test(z[0]));
+      return `<tr><td><button type="button" class="sv-satir" data-i="${i}">${kacis(r.kod.replace("?", "□"))}</button></td><td>${e ? `${f ? "≈ " : ""}${kod(e.m, false)}` : "tam karşılığı yok"}</td><td>${r.V === 220 ? "200–240" : "380–480"}</td><td>${fmt(r.W, 0)}</td><td>${fmt(r.Tn, 3)}</td><td>${fmt(r.n, 0)}</td><td>${y(r.Tp, 2)}</td><td>${y(r.nm, 0)}</td><td>${r.f || "—"}</td><td>${r.m || "—"}</td><td>${y(r.J, 3)}</td></tr>`;
+    }).join("");
   }
 
   // ---------- Olaylar ----------
@@ -343,8 +365,16 @@
   });
   $("m-v").addEventListener("change", () => { const r = secili && RK.find((x) => x.kod === secili.kod && x.V === +$("m-v").value); if (r) { doldur(r); muadil(); } });
   $("l-seri").addEventListener("change", tablo);
+  $("l-marka").addEventListener("change", seriDoldur);
+  $("l-govde").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-i]"); if (!b) return;
+    const r = RK[+b.dataset.i];
+    $("m-kod").value = r.kod.replace("?", "□"); doldur(r); muadil(); ac("muadil");
+    history.replaceState(null, "", "#muadil");
+    $("m-out").scrollIntoView({ block: "start" });
+  });
   document.querySelectorAll("#tab-secim form, #tab-muadil form").forEach((f) => f.addEventListener("submit", (e) => e.preventDefault()));
 
-  hesapla(); muadil(); tablo();
+  hesapla(); muadil(); seriDoldur();
   window.SERVO = { hareket, yukle, incele, kodBul, muadilPuan };
 }

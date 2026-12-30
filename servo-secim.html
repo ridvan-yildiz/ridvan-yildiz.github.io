@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=2026123004" />
+  <link rel="stylesheet" href="css/style.css?v=2026123005" />
 </head>
 <body>
   <header class="site-header">
@@ -45,7 +45,7 @@
       <div class="calc-tabs" role="tablist">
         <button class="calc-tab active" role="tab" aria-selected="true" data-tab="secim">Mekanizmaya göre seç</button>
         <button class="calc-tab" role="tab" aria-selected="false" data-tab="muadil">Muadil bul</button>
-        <button class="calc-tab" role="tab" aria-selected="false" data-tab="liste">Bütün motorlar</button>
+        <button class="calc-tab" role="tab" aria-selected="false" data-tab="liste">Motor listesi</button>
       </div>
     </div>
   </section>
@@ -109,7 +109,7 @@
           <h2>Elinizdeki motor</h2>
           <label class="full"><span>Marka modeli (etiketteki kod)</span><input class="sv-arama" id="m-kod" type="text" autocomplete="off" spellcheck="false" placeholder="ör. BCH2LF0433, HG-KR43, SGM7J-04A" /></label>
           <div id="m-aday" class="sv-aday"></div>
-          <p class="calc-note">Marka adı, kodun bir kısmı veya güç de yazabilirsiniz (ör. “Yaskawa 400 W”). Kayıtlı seriler: Schneider BSH / BMH / BCH2, Delta ECMA / A3 / B3, Mitsubishi HG / HF / HC-RP, Siemens 1FL6, Yaskawa Sigma-5 / SGM7J, Omron G / G5 / 1S, Panasonic A6.</p>
+          <p class="calc-note">Marka adı, kodun bir kısmı veya güç de yazabilirsiniz (ör. “Yaskawa 400 W”). Bütün kayıtlı modeller <b>Motor listesi</b> sekmesinde, marka marka.</p>
           <div class="fields">
             <label><span>Nominal tork [N·m]</span><input id="m-tn" type="number" inputmode="decimal" value="" min="0" step="any" /></label>
             <label><span>Güç [W]</span><input id="m-w" type="number" inputmode="decimal" value="" min="0" step="any" /></label>
@@ -129,9 +129,10 @@
     </section>
 
     <section class="calc tablo" id="tab-liste" hidden>
-      <div class="fields"><label><span>Seri</span><select id="l-seri"><option value="0">Hepsi</option><option value="X2220">X2, 220 V</option><option value="X6380">X6, 380 V</option><option value="X3220">X3, 220 V</option><option value="X0220">X0, 220 V</option></select></label></div>
-      <div class="scroll tablo-wrap"><table><thead><tr><th>Model</th><th>V</th><th>Güç [W]</th><th>Flanş</th><th>Mil</th><th>Nominal tork [N·m]</th><th>Tepe tork [N·m]</th><th>Nominal devir</th><th>Maks. devir</th><th>J [kg·cm²]</th><th>J frenli</th><th>Tip</th></tr></thead><tbody id="l-govde"></tbody></table></div>
-      <p class="calc-note">X2'nin 220 V modellerinin çoğunun aynı değerlerde 23-bit enkoderli X6 karşılığı vardır. X0 için tepe tork ve atalet yayınlanmadığından bu seri hesaplı seçime girmez.</p>
+      <div class="fields"><label><span>Marka</span><select id="l-marka"></select></label><label><span>Seri</span><select id="l-seri"></select></label></div>
+      <p class="calc-note" id="l-ipucu" hidden>Modele tıklayınca HCFA karşılığı bütün farklarıyla açılır. “≈” işaretli olanlarda tork veya devir tam tutmuyor. “—” katalogda okunamayan değerdir. Nominal devri beslemeye göre değişen motorlar her gerilim için ayrı satırdadır.</p>
+      <div class="scroll tablo-wrap"><table><thead id="l-bas"></thead><tbody id="l-govde"></tbody></table></div>
+      <p class="calc-note" id="l-not">X2'nin 220 V modellerinin çoğunun aynı değerlerde 23-bit enkoderli X6 karşılığı vardır. X0 için tepe tork ve atalet yayınlanmadığından bu seri hesaplı seçime girmez.</p>
     </section>
 
     <p class="calc-note sv-kaynak"><b>Bu bir ön seçimdir.</b> Sipariş vermeden önce modeli, stok durumunu ve sürücü uyumunu HCFA veya yetkili satıcısıyla doğrulayın. Bu sayfa HCFA'nın resmi sayfası değildir. Kaynaklar: HCFA Servo Motor Catalog 2024.3 V4.0, SV-X3E User Manual V5.1, <a href="https://www.mergemotion.com.tr/ac-servo-motor-ve-servo-suruculeri/" target="_blank" rel="noopener">2026 HCFA Türkiye Kataloğu</a> ve diğer markaların kendi katalogları.</p>
@@ -142,7 +143,7 @@
   </footer>
 
   <script src="js/main.js"></script>
-  <script src="js/servo-veri.js?v=2026123004"></script>
-  <script src="js/servo.js?v=2026123004"></script>
+  <script src="js/servo-veri.js?v=2026123005"></script>
+  <script src="js/servo.js?v=2026123005"></script>
 </body>
 </html>

@@ -540,3 +540,7 @@ html { scroll-padding-top: 120px; }
 #tab-liste .fields { max-width: 280px; }
 @media (max-width: 600px) { .sv-grafik text { font-size: 16px; } }
 .sv-aday { max-height: 340px; overflow-y: auto; }
+.sv-satir { font: 600 .92rem "JetBrains Mono", monospace; color: var(--accent-2); background: none; border: 0; padding: 10px 0; min-height: 44px; text-align: left; text-decoration: underline; cursor: pointer; white-space: nowrap; }
+#l-govde td, #l-bas th { white-space: nowrap; }
+#l-govde td:has(.sv-satir) { padding-top: 0; padding-bottom: 0; }
+#tab-liste .fields { grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 360px)); }
